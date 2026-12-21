@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sticker Journal · imsoyoung.com</title>
+<meta name="description" content="Sticker Journal: a daily journal you can make your own. A personal project by Seoyeong Beck.">
+<link rel="icon" href="about/avatar-headshot.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pinyon+Script&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css?v=16">
+</head>
+<!-- Personal project page. Images live in work/journal/.
+     When the journal is shared, put its link between the quotes in data-live: the "Live site" buttons then appear. -->
+<body data-live="">
+
+<header class="bar">
+  <a class="back" href="index.html#work" data-back><span>←</span> Back to my pins</a>
+  <a class="bar-me" href="index.html#work"><img src="about/avatar-headshot.jpg" alt="">Seoyeong Beck</a>
+</header>
+
+<main class="pj">
+  <p class="pj-kicker">Personal project — 2026 · product design · web dev</p>
+  <h1>Sticker Journal</h1>
+  <p class="pj-sub">A daily journal you can make your own</p>
+  <div class="pj-row"><span>Dec 2026</span><a data-livelink hidden target="_blank" rel="noopener">Live site ↗</a></div>
+
+  <!-- ========== PICTURES ========== -->
+  <section class="pj-show" aria-label="Pictures of the journal">
+    <div class="win">
+      <div class="win-bar"><i></i><i></i><i></i><span id="shotName">home</span></div>
+      <img id="shot" src="work/journal/home.jpg" width="1800" height="1125" alt="Home page of the journal with a pink gingham cover, a cat sticker, a clock and today's to-dos">
+    </div>
+    <div class="pj-nav">
+      <button id="prevShot" aria-label="Previous picture">←</button>
+      <span id="count" aria-live="polite">01 / 03</span>
+      <button id="nextShot" aria-label="Next picture">→</button>
+    </div>
+    <div class="pj-thumbs">
+      <button data-name="home" aria-label="Show the home page" aria-current="true"><img src="work/journal/home.jpg" alt="Home page of the journal with a pink gingham cover, a cat sticker, a clock and today's to-dos"></button>
+      <button data-name="stickers" aria-label="Show the sticker box"><img src="work/journal/stickers.jpg" alt="The same journal in lilac with the sticker box open"></button>
+      <button data-name="goals" aria-label="Show the goals page"><img src="work/journal/goals.jpg" alt="Goals page with a photo and small daily steps for each goal"></button>
+    </div>
+  </section>
+
+  <!-- ========== WORDS ========== -->
+  <div class="pj-text">
+    <h2>Sticker Journal</h2>
+    <blockquote>A place to plan, reflect and keep proof of what you've done, decorated however you like.</blockquote>
+    <p>I made a reflection journal for my own winter break and kept changing it until it felt like mine. So I built a blank version for other people, where <b>they do the changing</b>.</p>
+
+    <h2>How you make it yours</h2>
+    <ul>
+      <li><b>Stickers</b> — 22 to start with, any emoji, or upload your own. Drag, resize and turn them.</li>
+      <li><b>Photos</b> — change the cover, the icon, every goal and a photo board.</li>
+      <li><b>Colors and lettering</b> — 7 colors and 4 styles, from handwriting to typewriter.</li>
+      <li><b>Pages</b> — add, rename, reorder or hide them.</li>
+    </ul>
+
+    <h2>The journal</h2>
+    <ul>
+      <li><b>Home</b> — the week, a line you want to see every day, and how much of today is done.</li>
+      <li><b>To-do</b> — bring over what you didn't finish yesterday.</li>
+      <li><b>Goals</b> — a photo, why it matters, and small daily steps.</li>
+      <li><b>Habits</b> — one week at a glance.</li>
+      <li><b>Reflection</b> — your mood and questions you can rewrite.</li>
+      <li><b>Successes</b> — proof that you can do things.</li>
+    </ul>
+
+    <h2>What my own journal taught me</h2>
+    <ul>
+      <li><b>Fewer words</b> — I kept deleting text I didn't need.</li>
+      <li><b>One thing per page</b> — a long scroll became separate tabs.</li>
+      <li><b>Never lose writing</b> — entries stay saved when the day or the design changes.</li>
+    </ul>
+
+    <h2>Next: user testing</h2>
+    <p>I haven't tested it with other people yet. What I want to find out:</p>
+    <ul>
+      <li>Do people find <b>Decorate</b> without help?</li>
+      <li>What do they change first?</li>
+      <li>Does decorating it make them come back the next day?</li>
+    </ul>
+
+    <h2>Tech stack</h2>
+    <p>HTML · CSS · JavaScript, with no framework · saved on the device first, then to an account · built with Claude Code</p>
+  </div>
+
+  <a class="pj-pill" data-livelink hidden target="_blank" rel="noopener">Live site ↗</a>
+  <nav class="pj-more" aria-label="More projects">
+    <a href="case1.html"><span>← previous</span><b>Braindump</b></a>
+    <a href="case2.html"><span>next →</span><b>CampusCares</b></a>
+  </nav>
+  <a class="done" href="index.html#work" data-back>← Back to my pins</a>
+</main>
+
+<script>
+  // Back buttons: return to the exact spot on the board if you came from there
+  document.querySelectorAll("[data-back]").forEach((a) => a.addEventListener("click", (e) => {
+    if (document.referrer && new URL(document.referrer).pathname.replace(/index\.html$/, "") === location.pathname.replace(/[^/]*$/, "") && history.length > 1) {
+      e.preventDefault();
+      history.back();
+    }
+  }));
+
+  // Live site buttons show once data-live has a link
+  const live = document.body.dataset.live;
+  if (live) document.querySelectorAll("[data-livelink]").forEach((a) => { a.href = live; a.hidden = false; });
+
+  // Pictures: arrows and thumbnails
+  const thumbs = [...document.querySelectorAll(".pj-thumbs button")], shot = document.getElementById("shot");
+  let at = 0;
+  function show(i) {
+    at = (i + thumbs.length) % thumbs.length;
+    const img = thumbs[at].firstElementChild;
+    shot.src = img.src; shot.alt = img.alt;
+    document.getElementById("shotName").textContent = thumbs[at].dataset.name;
+    document.getElementById("count").textContent = `0${at + 1} / 0${thumbs.length}`;
+    thumbs.forEach((t, n) => n === at ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current"));
+  }
+  thumbs.forEach((t, i) => t.addEventListener("click", () => show(i)));
+  document.getElementById("prevShot").addEventListener("click", () => show(at - 1));
+  document.getElementById("nextShot").addEventListener("click", () => show(at + 1));
+</script>
+<script src="dot.js?v=1"></script>
+</body>
+</html>

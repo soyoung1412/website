@@ -327,7 +327,7 @@ html { background: #e9e9ec; }
 body { background: transparent; font-weight: 500; }
 body::before {
   content: ""; position: fixed; inset: -60px; z-index: -2;
-  background: url("images/about/headshot.jpg") 50% 30% / cover no-repeat;
+  background: url("about/headshot.jpg") 50% 30% / cover no-repeat;
   filter: blur(46px) grayscale(.55) brightness(1.12); transform: scale(1.1);
 }
 body::after { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(246, 246, 248, .6), rgba(238, 238, 241, .8) 55%, rgba(246, 246, 248, .92)); }
@@ -349,3 +349,46 @@ p b, li b { font-weight: 700; }
 .hmw p, .hmw p b { color: var(--ink); } .hmw span { color: #6e6e75; }
 .frame img { border: var(--edge); border-radius: 20px; box-shadow: var(--lift); }
 .compare .chosen, .card.chosen { background: rgba(255, 255, 255, .75); border-color: #fff; }
+
+/* ================= Personal project page (case3.html) ================= */
+[hidden] { display: none !important; }
+.pj { max-width: 960px; margin: 0 auto; padding: 48px 24px 80px; }
+.pj-kicker { font-size: 15px; font-weight: 600; margin: 0 0 14px; }
+.pj h1 { font-size: clamp(44px, 7vw, 76px); line-height: 1.05; margin: 0 0 18px; }
+.pj-sub { color: var(--ink); font-size: 21px; margin: 0; }
+.pj-row { display: flex; justify-content: space-between; margin: 34px 0 44px; padding-top: 24px; border-top: 1px solid rgba(45, 45, 49, .18); color: var(--grey); font-weight: 600; }
+.pj-row a { color: var(--ink); }
+.win { overflow: hidden; border-radius: 22px; background: #fff; border: var(--edge); box-shadow: 0 22px 50px rgba(40, 40, 50, .16); }
+.win-bar { position: relative; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; }
+.win-bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+.win-bar i:nth-child(2) { background: #febc2e; } .win-bar i:nth-child(3) { background: #28c840; }
+.win-bar span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 14px; font-weight: 600; color: var(--grey); }
+.win img { width: 100%; height: auto; }
+.pj-nav { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 28px 0 20px; font-weight: 600; color: var(--grey); font-variant-numeric: tabular-nums; }
+.pj-nav button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(45, 45, 49, .2); background: var(--glass); font: 600 18px var(--font); color: var(--ink); cursor: pointer; }
+.pj-nav button:hover { background: #fff; }
+.pj-thumbs { display: flex; justify-content: center; gap: 14px; }
+.pj-thumbs button { width: 140px; padding: 4px; border: 2px solid transparent; border-radius: 12px; background: none; cursor: pointer; }
+.pj-thumbs img { width: 100%; height: auto; border-radius: 7px; opacity: .55; transition: opacity .2s; }
+.pj-thumbs button:hover img, .pj-thumbs [aria-current] img { opacity: 1; }
+.pj-thumbs [aria-current] { border-color: #7b8dc8; }
+.pj-text { max-width: 760px; margin: 72px auto 0; }
+.pj-text h2 { font-size: 30px; margin: 60px 0 14px; }
+.pj-text p, .pj-text li { font-size: 18px; line-height: 1.7; color: var(--ink); }
+.pj-text ul { margin: 0; padding-left: 22px; }
+.pj-text li { margin-bottom: 8px; }
+.pj-text blockquote { margin: 22px 0; padding: 2px 0 2px 22px; border-left: 3px solid #7b8dc8; font-size: 20px; line-height: 1.6; color: var(--grey); }
+.pj-pill { display: inline-flex; margin-top: 48px; padding: 13px 22px; border-radius: 28px; border: 1px solid rgba(45, 45, 49, .25); text-decoration: none; font-weight: 600; }
+.pj-more { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 56px; }
+.pj-more a { display: grid; gap: 6px; padding: 24px; border-radius: 24px; background: rgba(255, 255, 255, .7); border: var(--edge); box-shadow: var(--lift); text-decoration: none; }
+.pj-more a:last-child { text-align: right; }
+.pj-more a:hover { background: #fff; }
+.pj-more span { font-size: 14px; font-weight: 600; color: var(--grey); } .pj-more b { font-size: 21px; font-weight: 600; }
+.pj .done { margin-top: 40px; }
+@media (max-width: 760px) {
+  .pj { padding: 24px 16px 60px; }
+  .win { border-radius: 14px; } .win-bar { height: 34px; padding: 0 12px; } .win-bar i { width: 9px; height: 9px; }
+  .pj-thumbs button { width: 31%; } .pj-thumbs { gap: 8px; }
+  .pj-text { margin-top: 48px; } .pj-text h2 { font-size: 26px; } .pj-text p, .pj-text li { font-size: 17px; }
+  .pj-more a { padding: 18px; } .pj-more b { font-size: 18px; }
+}

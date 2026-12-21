@@ -1,5 +1,5 @@
 // ---------- My pins ----------
-// Photo pin: [image, width, height, title, section]. To add one, put the image in images/
+// Photo pin: [image, width, height, title, section]. To add one, put the image in 
 // and add a line to the right board below (width/height just set its shape).
 const ART = [
   ["friends/f1.jpg", 974, 1000, "Phoebe", "Portraits for my friends"],
@@ -74,7 +74,7 @@ const T = {
 };
 const ME = ["about/headshot.jpg", 900, 900, "Grace", "About me"];
 
-const photo = (p, board) => ({ src: "images/" + p[0], w: p[1], h: p[2], title: p[3], sub: p[5] || p[4], cap: p[5], board });
+const photo = (p, board) => ({ src: "" + p[0], w: p[1], h: p[2], title: p[3], sub: p[5] || p[4], cap: p[5], board });
 const text = (key, board) => ({ ...T[key], key, board });
 const art = ART.map((p) => photo(p, "Art work"));
 const japan = JAPAN.map((p) => photo(p, "Japan vibes"));
@@ -82,12 +82,17 @@ const me = photo(ME, "About me");
 
 // ---------- Case studies (the Work board) ----------
 // Each one is a pin that opens its own page. To add a case study: copy case-template.html,
-// rename it (case2.html), then add a line here. cover: an image in images/work/, or leave it
-// out to get a coloured cover with the title on it.
+// rename it (case2.html), then add a line here. cover: an image in work/, or leave it
+// out to get a coloured cover with the title on it (used when searching).
+// shots: the three windows on the Work tab, big one first. Put phone screens in [ ] to show them side by side.
 const CASES = [
-  { link: "case2.html", title: "CampusCares", sub: "Volunteer platform redesign · in progress", tag: "case study", cover: "images/work/campuscares/home.jpg", w: 1368, h: 1012, wip: true },
-  { link: "case1.html", title: "Braindump", sub: "Pinterest concept · save now, sort later", tag: "case study", cover: "images/work/braindump/hero-phones.jpg", w: 740, h: 840 },
-  // { link: "case2.html", title: "Second project", sub: "Product design", cover: "images/work/case2.jpg", w: 1200, h: 1500 },
+  { link: "case2.html", title: "CampusCares", sub: "Volunteer platform redesign · in progress", tag: "case study", cover: "work/campuscares/home.jpg", w: 1368, h: 1012, wip: true,
+    meta: "2026 · product design · web", shots: ["campuscares/home.jpg", "campuscares/f-team.jpg", "campuscares/c-blue.jpg"] },
+  { link: "case1.html", title: "Braindump", sub: "Pinterest concept · save now, sort later", tag: "case study", cover: "work/braindump/hero-phones.jpg", w: 740, h: 840,
+    meta: "2026 · product design · user research", shots: [["braindump/ph-home.jpg", "braindump/ph-preselect.jpg", "braindump/ph-change.jpg"], "braindump/unorganized.jpg", "braindump/sketches.jpg"] },
+  { link: "case3.html", title: "Sticker Journal", sub: "Personal project · a daily journal you can decorate", tag: "personal project", cover: "work/journal/cover.jpg", w: 1368, h: 1012,
+    meta: "2026 · product design · web dev", shots: ["journal/home.jpg", "journal/goals.jpg", "journal/stickers.jpg"] },
+  // { link: "case2.html", title: "Second project", sub: "Product design", cover: "work/case2.jpg", w: 1200, h: 1500 },
 ];
 const SOON = { link: "", title: "Coming soon", sub: "More case studies on the way", tag: "case study", color: "#fbe3e8", soon: true };
 const work = CASES.map((c) => ({ ...c, board: "Work" }));
@@ -101,6 +106,67 @@ const ART_BOARDS = [
   { key: "photo", name: "Photography", from: "Photos" },
 ].map((b) => ({ ...b, pins: art.filter((p) => p.sub.startsWith(b.from)) }));
 
+// ---------- "When I'm not designing, I'm probably…" (About me): Pinterest-style boards ----------
+// pins: loose pins, [image, width, height, what it shows]. sections: smaller boards inside a board.
+// The first three pins make the cover, unless a board lists its own cover pictures.
+const LIFE = [
+  { key: "babysitting", name: "baby sitting<3", pins: [
+    ["about/boards/baby1.jpg", 357, 482, "Polka dot raincoat in a puddle"],
+    ["about/boards/baby2.jpg", 357, 459, "Chalk drawings on the street"],
+    ["about/boards/baby3.jpg", 357, 358, "Running past the tram"],
+    ["about/life/babysitting.jpg", 900, 1400, "Me babysitting"],
+    ["about/boards/baby4.jpg", 356, 395, "Watermelon on a truck"],
+    ["about/boards/baby5.jpg", 357, 273, "In front of the fan"],
+  ] },
+  { key: "kdramas", name: "watching kdramas", cover: ["kd0", "kdd1", "kda1"], pins: [
+    ["about/boards/kd0.jpg", 240, 232, "Under a yellow umbrella"],
+    ["about/life/drama.jpg", 545, 562, "What I'm watching on Netflix"],
+  ], sections: [
+    { name: "오늘밤 세계에서 이 사랑이 사라진다 해도", pins: [
+      ["about/boards/kda1.jpg", 200, 263, "Two cups of noodles"],
+      ["about/boards/kda2.jpg", 206, 273, "At the aquarium"],
+      ["about/boards/kda3.jpg", 201, 263, "By the sea"],
+    ] },
+    { name: "만약에우리", pins: [
+      ["about/boards/kdb1.jpg", 200, 263, "Sunset on the beach"],
+      ["about/boards/kdb2.jpg", 206, 273, "By the harbor"],
+      ["about/boards/kdb3.jpg", 200, 263, "Red evening"],
+    ] },
+    { name: "선재업고튀어", pins: [
+      ["about/boards/kdc1.jpg", 199, 263, "After school"],
+      ["about/boards/kdc2.jpg", 206, 273, "Drama poster"],
+      ["about/boards/kdc3.jpg", 200, 263, "On the camcorder"],
+    ] },
+    { name: "별에서 온 그대", pins: [
+      ["about/boards/kdd1.jpg", 199, 262, "Face to face"],
+    ] },
+    { name: "마이데몬", pins: [
+      ["about/boards/kde2.jpg", 205, 272, "Wedding day"],
+      ["about/boards/kde1.jpg", 199, 262, "In the library"],
+    ] },
+    { name: "스물하나 스물다섯", pins: [
+      ["about/boards/kdf1.jpg", 199, 262, "Behind the camera"],
+    ] },
+  ] },
+  { key: "routine", name: "doing my routine", cover: ["night3", "morning", "night1"], pins: [], sections: [
+    { name: "morning routine", pins: [
+      ["about/boards/morning.jpg", 267, 348, "Coffee, candle and makeup"],
+    ] },
+    { name: "night routine", pins: [
+      ["about/boards/night1.jpg", 267, 348, "Desk time with headphones"],
+      ["about/boards/night2.jpg", 276, 364, "Running a bath"],
+      ["about/boards/night3.jpg", 267, 348, "Bubble bath and candles"],
+    ] },
+  ] },
+].map((b) => {
+  const make = (p, name) => ({ src: "" + p[0], w: p[1], h: p[2], title: p[3], sub: name, board: "About me", bare: true });
+  const loose = b.pins.map((p) => make(p, b.name));
+  const sections = (b.sections || []).map((s, i) => ({ key: `about/${b.key}/${i + 1}`, name: s.name, pins: s.pins.map((p) => make(p, s.name)) }));
+  const all = [...loose, ...sections.flatMap((s) => s.pins)];
+  const cover = b.cover ? b.cover.map((n) => all.find((p) => p.src.endsWith(`/${n}.jpg`))) : all.slice(0, 3);
+  return { key: "about/" + b.key, name: b.name, loose, sections, all, cover };
+});
+
 const BOARDS = {
   work: [...work],
   art: [text("art"), ...art],
@@ -109,14 +175,28 @@ const BOARDS = {
 };
 ART_BOARDS.forEach((b) => { BOARDS["art/" + b.key] = b.pins; });
 
+// Boards inside a tab: title, where the back button goes, and the sections on top
+const SUBS = {};
+ART_BOARDS.forEach((b) => { SUBS["art/" + b.key] = { name: b.name, back: ["art", "Art work"], n: b.pins.length }; });
+LIFE.forEach((b) => {
+  BOARDS[b.key] = b.all;
+  SUBS[b.key] = { name: b.name, back: ["about", "About me"], n: b.all.length, loose: b.loose, sections: b.sections };
+  b.sections.forEach((s) => {
+    BOARDS[s.key] = s.pins;
+    SUBS[s.key] = { name: s.name, back: [b.key, b.name], n: s.pins.length };
+  });
+});
+const esc = (t) => t.replace(/</g, "&lt;");
+const pinCount = (n) => n + (n === 1 ? " Pin" : " Pins");
+
 // ---------- Home screen widgets on top of each board: a title card and a clock ----------
 const BANNERS = {
   work: { crumb: "Work", title: `my <span class="title-script">work</span>`, line: "things I'm making ʕ•ᴥ•ʔ", art: "girl", extra: ["tablet", "matcha"] },
   japan: { crumb: "Japan vibes", title: `<span lang="ja">かわいい</span>`, line: "My aesthetic is Japan ♡", art: "cat", extra: ["camera", "star"] },
   art: { crumb: "Art work", title: `art <span class="title-script">work</span>`, line: "drawings, posters, photos ꒰ᐢ. .ᐢ꒱", art: "bunny", extra: ["headphones", "bean"] },
 };
-// Stickers drawn by @ariebunz (credited in the footer): images/stickers/
-const stk = (name) => `<img class="stk s-${name}" src="images/stickers/${name}.png" alt="">`;
+// Stickers drawn by @ariebunz (credited in the footer): stickers/
+const stk = (name) => `<img class="stk s-${name}" src="stickers/${name}.png" alt="">`;
 const CLOCK = `<div class="w clock" data-clock></div>`;
 const banner = (b) => `<div class="widgets"><div class="perch on-corner"><div class="w title-card"><span class="hero-stk">${stk(b.art)}</span><div class="title-text"><span class="crumb">Home / <b>${b.crumb}</b></span><h2>${b.title}</h2><p>${b.line}</p></div></div>${stk(b.extra[0])}</div><div class="perch on-top">${CLOCK}${stk(b.extra[1])}</div></div>`;
 
@@ -140,6 +220,10 @@ const search = document.getElementById("search");
 const head = document.createElement("div"); // title over an art board
 head.className = "board-head";
 board.before(head);
+const strips = document.createElement("div"); // sections inside a board, three pictures each
+strips.className = "strips";
+strips.hidden = true;
+board.before(strips);
 let current = "work";
 let shown = []; // photo pins on screen, for the viewer's arrows
 
@@ -165,10 +249,30 @@ function pinEl(p) {
         ${cap ? `<span class="pin-over"><b>${cap}</b></span>` : ""}
         <span class="pin-hover"><b>open ↗</b></span>
       </button>
-      ${p.cap || p.board === "Art work" || p.board === "Japan vibes" ? "" : `<div class="pin-cap"><b>${p.title}</b><span>${p.sub}</span></div>`}`;
+      ${p.bare || p.cap || p.board === "Art work" || p.board === "Japan vibes" ? "" : `<div class="pin-cap"><b>${p.title}</b><span>${p.sub}</span></div>`}`;
     el.querySelector("button").addEventListener("click", () => openViewer(p));
   }
   return el;
+}
+
+// The Work tab: one big row per project, three overlapping windows with the title underneath
+function renderWork() {
+  shown = [];
+  empty.hidden = true;
+  const img = (s) => `<img src="work/${s}" alt="">`;
+  const win = (s, cls) => `<span class="pwin ${cls}"><span class="pwin-bar"><i></i><i></i><i></i></span>${
+    Array.isArray(s) ? `<span class="pwin-phones">${s.map(img).join("")}</span>` : img(s)}</span>`;
+  board.innerHTML = `<div class="projects">${work.map((p, i) => `
+    <a class="proj" href="${p.link}">
+      ${win(p.shots[0], "front")}
+      <span class="proj-text">
+        <span class="proj-n">0${i + 1}${p.wip ? `<em>● In progress</em>` : ""}</span>
+        <b>${p.title}</b>
+        <span>${p.sub.replace(" · in progress", "")}</span>
+        <small>${p.meta}</small>
+      </span>
+      <span class="proj-back">${win(p.shots[1], "")}${win(p.shots[2], "")}</span>
+    </a>`).join("")}</div>`;
 }
 
 // The Art work tab: a grid of board covers (one big picture, two small), like Pinterest's Boards
@@ -199,7 +303,7 @@ function renderAbout() {
       <div class="hello">
         <aside class="idcard perch on-corner">
           ${stk("matcha")}
-          <div class="id-photo"><img src="images/${ME[0]}" width="${ME[1]}" height="${ME[2]}" alt="Grace smiling in a black blazer"></div>
+          <div class="id-photo"><img src="${ME[0]}" width="${ME[1]}" height="${ME[2]}" alt="Grace smiling in a black blazer"></div>
           <b class="id-name">Grace</b>
           <ul>
             <li><i>♡</i>Information Science</li>
@@ -216,13 +320,13 @@ function renderAbout() {
           <p>I'm currently a sophomore at Cornell studying Information Science with a UX concentration and a minor in Cognitive Science. <b>I come from fine arts, and now I want to turn those inspirations into things I can build for others to actually use.</b></p>
         </div>
       </div>
-      <section class="life">
+      <section class="life" id="life">
         <h3>When I'm not designing, I'm probably…</h3>
-        <div class="life-cards">
-          <figure><img src="images/about/life/babysitting.jpg" width="900" height="1400" alt="Me holding a baby on my lap" loading="lazy" style="object-position:50% 40%"><figcaption>babysitting</figcaption>${stk("bunny")}</figure>
-          <figure><img src="images/about/life/learning.jpg" width="900" height="1200" alt="My laptop and notes on a study desk" loading="lazy" style="object-position:50% 45%"><figcaption>learning something new</figcaption></figure>
-          <figure><img src="images/about/life/drama.jpg?v=2" width="545" height="562" alt="Netflix row of Japanese TV dramas with My Love Mix-Up! in the middle" loading="lazy" style="object-fit:contain;background:#000"><figcaption>watching a kdrama/jdrama</figcaption>${stk("headphones")}</figure>
-        </div>
+        <div class="life-boards">${LIFE.map((b) => `
+          <a class="cover" href="#${b.key}">
+            <span class="cover-imgs">${b.cover.map((p) => `<img src="${p.src}" alt="" loading="lazy">`).join("")}</span>
+            <b>${esc(b.name)}</b><span>${pinCount(b.all.length)}${b.sections.length ? ` · ${b.sections.length} sections` : ""}</span>
+          </a>`).join("")}</div>
       </section>
       <section class="exp">
         <h3><span class="crumb">Home / <b>Experience</b></span>experience</h3>
@@ -264,19 +368,26 @@ function render() {
 function draw() {
   const q = search.value.trim().toLowerCase();
   document.body.classList.toggle("on-about", current === "about" && !q);
+  const sub = SUBS[current];
+  strips.hidden = !(sub && sub.sections && sub.sections.length && !q);
   if (current === "about" && !q) { head.hidden = true; return renderAbout(); }
-  const sub = ART_BOARDS.find((b) => "art/" + b.key === current);
   const ban = !q && BANNERS[current];
   head.hidden = !sub && !ban;
   const key = head.hidden ? "" : current;
   if (ban && head.dataset.on !== key) head.innerHTML = banner(ban); // only redrawn when the tab changes
   head.dataset.on = key;
-  if (sub) head.innerHTML = `<a href="#art">← Art work</a><h2>${sub.name}</h2><span>${sub.pins.length} Pins</span>`;
+  if (sub) head.innerHTML = `<a href="#${sub.back[0]}">← ${esc(sub.back[1])}</a><h2>${esc(sub.name)}</h2><span>${pinCount(sub.n)}${sub.sections && sub.sections.length ? ` · ${sub.sections.length} sections` : ""}</span>`;
+  if (!strips.hidden) strips.innerHTML = sub.sections.map((s) => `
+    <a class="cover" href="#${s.key}">
+      <span class="strip-imgs">${[0, 1, 2].map((i) => s.pins[i] ? `<img src="${s.pins[i].src}" alt="" loading="lazy">` : "<i></i>").join("")}</span>
+      <b>${esc(s.name)}</b><span>${pinCount(s.pins.length)}</span>
+    </a>`).join("");
+  if (current === "work" && !q) return renderWork();
   if (current === "art" && !q) return renderCovers();
-  const pins = BOARDS[current].filter((p) =>
+  const pins = (sub && sub.loose && !q ? sub.loose : BOARDS[current]).filter((p) =>
     !q || (p.title + " " + p.sub + " " + p.board + " " + (p.html || "").replace(/<[^>]+>/g, " ")).toLowerCase().includes(q));
   shown = pins.filter((p) => p.src);
-  empty.hidden = pins.length > 0;
+  empty.hidden = pins.length > 0 || !strips.hidden;
 
   board.classList.toggle("big", current === "work" && !q);
   const gap = parseFloat(getComputedStyle(board).getPropertyValue("--gap"));
@@ -303,7 +414,13 @@ function setBoard() {
     a.classList.toggle("active", a.dataset.board === current.split("/")[0]));
   render();
 }
-window.addEventListener("hashchange", () => { setBoard(); scrollTo({ top: 0 }); });
+window.addEventListener("hashchange", () => {
+  const from = current;
+  setBoard();
+  const life = current === "about" && from.startsWith("about/") && document.getElementById("life");
+  if (life) life.scrollIntoView({ block: "center" }); // back from a board: return to the boards
+  else scrollTo({ top: 0 });
+});
 search.addEventListener("input", render);
 let lastW = 0;
 new ResizeObserver(() => {
