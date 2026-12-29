@@ -1,0 +1,50 @@
+/* Heading lettering, made to match the hand-drawn Braindump title.
+   lettering.js turns each heading into stacked layers: red outline, dark line, orange paint, highlights.
+   To go back to plain headings, delete the lettering.css and lettering.js lines from each page. */
+:root { --lt-font: "Chewy", "Zen Maru Gothic", "M PLUS Rounded 1c", system-ui, sans-serif; --lt-red: #C42A20; --lt-dark: #2a0806; }
+
+.lt { display: inline-grid; max-width: 100%; font-family: var(--lt-font); font-weight: 400; letter-spacing: .045em; line-height: 1.22; text-align: inherit; padding: .1em .14em; margin: -.1em -.14em; }
+.lt-l { grid-area: 1 / 1; min-width: 0; }
+.lt-l i, .lt-l u { display: inline-block; font-style: normal; text-decoration: none; }
+.lt-l i { white-space: nowrap; }
+.lt-l u { transform: translateY(var(--y, 0)) rotate(var(--r, 0deg)); }
+.lt.lt .lt-l.lt-red { color: var(--lt-red); -webkit-text-stroke: .27em var(--lt-red); }
+.lt.lt .lt-l.lt-dark { color: var(--lt-dark); -webkit-text-stroke: .11em var(--lt-dark); }
+.lt.lt .lt-l.lt-fill { color: #F2800F; }
+.lt.lt .lt-l.lt-glow { color: #FFA765; }
+.lt.lt .lt-l.lt-shine { color: #FFD9AD; }
+/* Lighter paint at the top and bottom of each line */
+.lt-glow {
+  -webkit-mask: linear-gradient(#000 12%, transparent 46%, transparent 62%, #000 96%) 0 0 / 100% 1lh repeat-y;
+  mask: linear-gradient(#000 12%, transparent 46%, transparent 62%, #000 96%) 0 0 / 100% 1lh repeat-y;
+}
+/* Cream brush highlights */
+.lt-shine {
+  -webkit-mask: linear-gradient(103deg, transparent 26%, #000 27% 45%, transparent 46%) 0 .1em / .56em 1lh, linear-gradient(#000 0 56%, transparent 60%) 0 0 / 100% 1lh;
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(103deg, transparent 26%, #000 27% 45%, transparent 46%) 0 .1em / .56em 1lh, linear-gradient(#000 0 56%, transparent 60%) 0 0 / 100% 1lh;
+  mask-composite: intersect;
+}
+
+/* Names and page titles: big, capitals, tilted letters */
+.lt.big { text-transform: uppercase; letter-spacing: .05em; line-height: 1.12; }
+/* Sentence headings: same paint, straighter and thinner so they stay easy to read */
+.lt.lt.line .lt-l.lt-red { -webkit-text-stroke-width: .2em; }
+.lt.lt.line .lt-l.lt-dark { -webkit-text-stroke-width: .085em; }
+.lt.line { letter-spacing: .035em; }
+.lt.line .lt-shine { opacity: .6; }
+
+.lt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Sizes per place */
+.flourish { font-family: var(--lt-font) !important; text-transform: uppercase; letter-spacing: .03em; color: #4a0509 !important; }
+.hero-word b { font-size: clamp(38px, 4.3vw, 56px); }
+.id-name { font-size: 46px !important; }
+.exp h3 { font-size: clamp(30px, 3.4vw, 42px) !important; }
+.life > h3 { font-size: clamp(27px, 3vw, 38px) !important; }
+/* Loading screen */
+.intro-title { font: 400 clamp(36px, 6vw, 68px)/1.1 var(--lt-font) !important; text-align: center; -webkit-text-stroke: 0 !important; }
+.intro-title .lt, .intro-title .lt span { font: inherit; letter-spacing: .05em; paint-order: normal; }
+.intro-title .lt .lt-l.lt-fill, .intro-title .lt .lt-l.lt-glow, .intro-title .lt .lt-l.lt-shine { -webkit-text-stroke: 0; }
+/* Title cards on Work, Japan and Art: use the lettering font there too */
+.board-head .title-card h2, .board-head .title-card h2 .lt { font-family: var(--lt-font) !important; font-weight: 400 !important; }

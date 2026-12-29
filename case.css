@@ -319,7 +319,7 @@ h1, h2, h3, h4 { font-weight: 900 !important; letter-spacing: -.02em !important;
 :root {
   --ink: #2d2d31; --red: #2d2d31; --rose: #2d2d31; --grey: #5f5f66; --line: rgba(255, 255, 255, .8);
   --font: "Quicksand", "M PLUS Rounded 1c", system-ui, sans-serif;
-  --script: "Pinyon Script", cursive;
+  --script: "Chewy", "Zen Maru Gothic", system-ui, sans-serif;
   --glass: rgba(255, 255, 255, .45); --edge: 1px solid rgba(255, 255, 255, .78);
   --blur: blur(18px) saturate(1.15); --lift: 0 10px 30px rgba(40, 40, 50, .08);
 }

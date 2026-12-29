@@ -805,7 +805,7 @@ mark { background: linear-gradient(transparent 58%, #e3e3e7 58% 92%, transparent
   --ink: #2d2d31; --red: #2d2d31; --rose: #2d2d31; --muted: #6e6e75;
   --head: "Quicksand", "M PLUS Rounded 1c", system-ui, sans-serif;
   --body: "Quicksand", "M PLUS Rounded 1c", system-ui, sans-serif;
-  --script: "Pinyon Script", cursive;
+  --script: "Chewy", "Zen Maru Gothic", system-ui, sans-serif;
   --glass: rgba(255, 255, 255, .42);
   --glass-hi: rgba(255, 255, 255, .62);
   --edge: 1px solid rgba(255, 255, 255, .75);
