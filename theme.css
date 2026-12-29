@@ -1,0 +1,111 @@
+/* Black, red and peach: the colours from the Braindump page, for the whole site.
+   This file loads last and only changes colours. To go back to the old look,
+   delete the theme.css line from index.html, case2.html and case3.html. */
+:root {
+  --k: #000; --hot: #E60023; --hot-text: #ff5a68; --deep: #680500; --peach: #FFCA91; --cream: #FFF9EE; --soft-text: #E8CDB2; --wine: #4F0402;
+  --ink: var(--cream); --muted: var(--soft-text); --grey: var(--soft-text); --rose: var(--peach); --red: var(--hot);
+  --red-soft: #2a0808; --soft: #2a0808; --line: rgba(255, 202, 145, .28);
+  --glass: rgba(60, 8, 10, .62); --glass-hi: rgba(104, 5, 0, .75);
+  --edge: 1px solid rgba(255, 202, 145, .26); --sk: var(--edge);
+  --lift: 0 14px 34px rgba(0, 0, 0, .45);
+}
+html { background: #000; color-scheme: dark; }
+body, body.on-about { background: transparent; color: var(--cream); }
+body::before { inset: 0; transform: none; filter: none; background: radial-gradient(ellipse 95% 80% at 50% 116%, #b3001b 0, #680500 36%, #24040a 66%, #000 100%); }
+body::after { background: none; }
+:focus-visible { outline-color: var(--peach) !important; }
+::selection { background: var(--hot); color: #fff; }
+h1, h2 { color: var(--peach); }
+h3, h4 { color: var(--cream); }
+
+/* ---------- home: menu, search, tabs ---------- */
+.flourish { color: #7d0412; text-shadow: none; }
+.rail { background: rgba(0, 0, 0, .72); }
+.rail a, .rail a:hover { color: var(--soft-text); } .rail a.active { color: var(--peach); }
+.rail svg { background: #2a0808; --app: var(--soft-text); }
+.rail svg path[fill="#fff"], .rail svg rect[fill="#fff"], .rail svg circle[fill="#fff"] { fill: var(--soft-text); }
+.rail svg path[stroke="#fff"] { stroke: var(--soft-text); }
+.rail .k { stroke: #2a0808; } .rail .kf { fill: #2a0808; }
+.rail a:hover svg { background: var(--deep); }
+.rail a.active svg { background: var(--hot); }
+.rail a.active svg path[fill="#fff"], .rail a.active svg rect[fill="#fff"], .rail a.active svg circle[fill="#fff"] { fill: #fff; }
+.rail a.active svg path[stroke="#fff"] { stroke: #fff; }
+.rail a.active .k { stroke: var(--hot); } .rail a.active .kf { fill: var(--hot); }
+.top, body.on-about .top { background: rgba(0, 0, 0, .6); }
+.search { background: #1d0607; }
+.search svg { stroke: var(--peach); }
+.search input::placeholder { color: var(--soft-text); }
+.tabs a { color: var(--soft-text); } .tabs a:hover { color: var(--cream); } .tabs a.active { color: var(--peach); }
+.tabs a.active::after { background: var(--hot); height: 3px; }
+.crumb { color: var(--soft-text); } .crumb b { color: var(--cream); }
+
+/* ---------- home: title card in red, clock in peach ---------- */
+.title-card { background: linear-gradient(120deg, #8d0416, #4F0402); }
+.title-card h2 { color: var(--peach); } .title-card p { color: var(--cream); }
+.clock { background: var(--peach); border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.clock, .clock > b, .clock small, .week span, .week em { color: var(--wine) !important; }
+.week em.on { background: var(--hot); color: #fff !important; }
+
+/* ---------- home: work, boards, pins ---------- */
+.proj-n { color: var(--hot-text); font-size: 18px; } .proj-n em { background: var(--hot); color: #fff; }
+.proj-text b { color: var(--peach); } .proj-text > span:not(.proj-n) { color: var(--cream); }
+.pwin { background: #2b0d0d; border-color: rgba(255, 202, 145, .28); box-shadow: 0 24px 54px rgba(0, 0, 0, .6); }
+.proj:hover .front { box-shadow: 0 30px 80px rgba(230, 0, 35, .32); }
+.pin-img, .strip-imgs img, .strip-imgs i { background: #1d0607; }
+.pin-img:hover, .cover:hover .cover-imgs, .cover:hover .strip-imgs { box-shadow: 0 0 0 2px var(--peach), var(--lift); }
+.cover b, .pin-cap b, .board-head h2, .life h3 { color: var(--cream); } .cover span, .pin-cap span, .board-head > span { color: var(--soft-text); }
+.board-head > a { color: var(--peach); }
+
+/* ---------- home: about ---------- */
+.hello-text p { color: var(--soft-text); } .hello-text p b, mark { color: var(--cream); }
+.id-name { color: var(--peach); } .idcard li { color: var(--cream); } .idcard li i { color: var(--hot-text); }
+.exp-logo, .exp-logo.cc, .exp-logo.sm, .exp-logo.cs { background: var(--peach); color: var(--wine); }
+.exp-row { border-bottom-color: var(--line); } .exp-text b { color: var(--cream); } .exp-text span, .exp-text small, .exp time { color: var(--soft-text); }
+.collab { background: var(--peach); }
+.collab h3, .collab p, .collab .collab-note, .collab .collab-sub, .collab .collab-mail { color: var(--wine); }
+.about-btn, .collab .about-btn { color: var(--cream); } .about-btn:hover, .collab .about-btn:hover { background: var(--cream); color: var(--wine); }
+.collab .about-btn { background: var(--wine); } .about-btn.red, .collab .about-btn.red { background: var(--hot); color: #fff; }
+
+/* ---------- home: viewer, playlist, loading ---------- */
+.v-card, .player { background: #1d0607; } .v-info h2 { color: var(--peach); } .v-info p, .v-count, .v-by, .v-board { color: var(--soft-text); }
+.v-close, .v-prev, .v-next { background: var(--peach); color: var(--wine); }
+.radio { background: var(--peach); color: var(--wine); border-color: transparent; } .radio .eq i { background: var(--hot); }
+.player-bar, .player-bar button { color: var(--cream); }
+footer { color: var(--soft-text); }
+#intro { background: radial-gradient(ellipse 95% 80% at 50% 116%, #d8001f 0, #8d0416 34%, #3c0409 64%, #000 100%); }
+.intro-title { color: var(--peach); } .intro-load { color: var(--cream); } .intro-load i { background: var(--hot); }
+.intro-bar { border-color: var(--peach); background: transparent; } .intro-bar b { background: var(--hot); }
+
+/* ---------- case study pages ---------- */
+.back, .done { background: rgba(0, 0, 0, .6); color: var(--cream); } .back:hover, .done:hover { background: var(--deep); color: #fff; }
+.bar-me { color: var(--cream); }
+.toc { background: rgba(0, 0, 0, .8); } .toc a { color: var(--soft-text); } .toc a:hover, .toc a.on { color: var(--peach); } .toc a.on::before { background: var(--hot); }
+.eyebrow, .kicker, .label, .meta dt, .section-label { color: var(--hot-text); }
+.cs p, .cs dd, .pc li, figcaption { color: var(--soft-text); } .cs p b, .cs li b, figcaption b { color: var(--cream); }
+.hero-red { background: linear-gradient(120deg, #a3001a, #4F0402); } .hero-word b { color: var(--peach); } .hero-word small { color: var(--cream); }
+.wip-tag { background: var(--peach); color: var(--wine); } .wip-tag i { background: var(--hot); }
+.hmw { background: var(--peach); } .hmw p, .hmw p b { color: var(--wine); } .hmw span { color: #a1001a; }
+.panel, .panel.card-shot { background: #3a0608; }
+.num, .ico { background: var(--hot); color: #fff; }
+.tag { background: #3a0608; color: var(--peach); } .chosen .tag { background: var(--hot); color: #fff; }
+.compare .chosen, .card.chosen { background: #3a0608; border: 2px solid var(--peach); } .colors .chosen img { border-color: var(--peach); }
+.colors figcaption > b { color: var(--cream); }
+.funnel i { background: #3a0608; } .funnel i::after { background: var(--hot); } .funnel b, .funnel span { color: var(--cream); } .funnel small { color: var(--soft-text); }
+.stat { background: linear-gradient(120deg, #a3001a, #4F0402); } .stat > b { color: var(--peach); } .stat h2 { color: var(--cream); } .stat p { color: var(--soft-text); } .stat p b { color: #fff; }
+.next { border-left-color: var(--hot); }
+
+/* ---------- journal page ---------- */
+.pj-kicker, .pj-row, .pj-nav { color: var(--soft-text); } .pj-row { border-top-color: var(--line); }
+.pj-sub, .pj-text p, .pj-text li { color: var(--cream); } .pj-text blockquote { border-left-color: var(--hot); color: var(--peach); }
+.win { background: #2b0d0d; } .win-bar span { color: var(--soft-text); }
+.pj-nav button { background: var(--peach); color: var(--wine); border-color: transparent; } .pj-nav button:hover { background: var(--cream); }
+.pj-thumbs [aria-current] { border-color: var(--peach); }
+.pj-more a { background: #3a0608; } .pj-more a:hover { background: var(--deep); } .pj-more b { color: var(--peach); } .pj-more span { color: var(--soft-text); }
+.pj-pill { border-color: var(--peach); color: var(--peach); }
+
+/* ---------- keeps words easy to read on red and peach ---------- */
+.hello-text h2, .hello-text h2 .title-script, .exp h3, .title-card h2, .title-card h2 .title-script { color: var(--peach) !important; }
+.title-card .crumb { color: var(--soft-text) !important; } .title-card .crumb b { color: #fff !important; }
+.on-about .flourish { color: #4F0402; }
+.collab h3, .collab .collab-note, .collab .collab-sub, .collab .collab-mail { color: var(--wine) !important; }
+@media (min-width: 1280px) { .toc { background: none; border: 0; border-radius: 0; } }

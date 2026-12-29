@@ -1,6 +1,6 @@
 // Big dot that follows the mouse, on every page. Change the size or colour here.
 (function () {
-  const SIZE = 32, COLOR = "#7b8dc8";
+  const SIZE = 32, COLOR = "#FFCA91";
   if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return; // phones have no mouse
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const dot = document.createElement("div");

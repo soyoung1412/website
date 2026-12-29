@@ -86,12 +86,12 @@ const me = photo(ME, "About me");
 // out to get a coloured cover with the title on it (used when searching).
 // shots: the three windows on the Work tab, big one first. Put phone screens in [ ] to show them side by side.
 const CASES = [
-  { link: "case2.html", title: "CampusCares", sub: "Volunteer platform redesign · in progress", tag: "case study", cover: "work/campuscares/home.jpg", w: 1368, h: 1012, wip: true,
-    meta: "2026 · product design · web", shots: ["campuscares/home.jpg", "campuscares/f-team.jpg", "campuscares/c-blue.jpg"] },
-  { link: "case1.html", title: "Braindump", sub: "Pinterest concept · save now, sort later", tag: "case study", cover: "work/braindump/hero-phones.jpg", w: 740, h: 840,
-    meta: "2026 · product design · user research", shots: [["braindump/ph-home.jpg", "braindump/ph-preselect.jpg", "braindump/ph-change.jpg"], "braindump/unorganized.jpg", "braindump/sketches.jpg"] },
-  { link: "case3.html", title: "Sticker Journal", sub: "Personal project · a daily journal you can decorate", tag: "personal project", cover: "work/journal/cover.jpg", w: 1368, h: 1012,
-    meta: "2026 · product design · web dev", shots: ["journal/home.jpg", "journal/goals.jpg", "journal/stickers.jpg"] },
+  { link: "case2.html", title: "CampusCares", sub: "Volunteer platform redesign · in progress", tag: "case study", cover: "work/covers/campuscares-home.jpg", w: 1400, h: 875, wip: true,
+    meta: "2026 · product design · web", shots: ["covers/campuscares-home.jpg", "covers/campuscares-team.jpg", "covers/campuscares-color.jpg"] },
+  { link: "case1.html", title: "Braindump", sub: "Pinterest concept · save now, sort later", tag: "case study", cover: "work/braindump/v2/cover.jpg", w: 1368, h: 1012,
+    meta: "2026 · product design · user research", shots: ["braindump/v2/cover.jpg", "covers/braindump-final.jpg", "covers/braindump-midfi.jpg"] },
+  { link: "case3.html", title: "Sticker Journal", sub: "Personal project · a daily journal you can decorate", tag: "personal project", cover: "work/covers/journal-home.jpg", w: 1400, h: 875,
+    meta: "2026 · product design · web dev", shots: ["covers/journal-home.jpg", "covers/journal-goals.jpg", "covers/journal-stickers.jpg"] },
   // { link: "case2.html", title: "Second project", sub: "Product design", cover: "work/case2.jpg", w: 1200, h: 1500 },
 ];
 const SOON = { link: "", title: "Coming soon", sub: "More case studies on the way", tag: "case study", color: "#fbe3e8", soon: true };
