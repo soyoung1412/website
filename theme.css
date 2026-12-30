@@ -150,3 +150,15 @@ html.intro-on .idcard :is(img, li, .id-name) { animation-play-state: paused; }
 @media (max-width: 1150px) and (min-width: 761px) { .collab > .stk.duo { left: 10px; bottom: 14px; height: 200px; } }
 @media (max-width: 760px) { .hero-stk:has(.duo) { height: 146px; } .title-card .hero-stk .stk.duo { width: 102px; } .collab > .stk.duo { height: 230px; } }
 @media (max-width: 860px) and (min-width: 761px) { .collab > .stk.duo { height: 140px; } }
+
+/* ---------- Opening: Grace pops up behind the clock as a drawing, then turns into the real photo ---------- */
+#intro .intro-duo { height: min(270px, 34vh); margin-bottom: -46px; animation: duoUp .7s cubic-bezier(.3, 1.6, .5, 1) .15s both; }
+#intro .clock { position: relative; z-index: 1; }
+#intro .intro-duo img { animation: duoOnce 1s ease-in-out 1.35s both; }
+@keyframes duoUp { from { opacity: 0; transform: translateY(70%) rotate(-6deg); } to { opacity: 1; transform: none; } }
+@keyframes duoOnce {
+  0% { -webkit-mask-position: 0 0; mask-position: 0 0; transform: none; }
+  25% { transform: scale(1.06, .93); }
+  65% { transform: scale(.97, 1.04) rotate(1.5deg); }
+  100% { -webkit-mask-position: 0 100%; mask-position: 0 100%; transform: none; }
+}
