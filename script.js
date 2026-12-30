@@ -196,7 +196,9 @@ const BANNERS = {
   art: { crumb: "Art work", title: `art <span class="title-script">work</span>`, line: "drawings, posters, photos ꒰ᐢ. .ᐢ꒱", art: "bunny", extra: ["headphones", "bean"] },
 };
 // Stickers drawn by @ariebunz (credited in the footer): stickers/
-const stk = (name) => `<img class="stk s-${name}" src="stickers/${name}.png" alt="">`;
+// Grace hugging her bear: her own drawing and the real photo take turns (see .duo in theme.css)
+const DUO = `<span class="stk s-girl duo" role="img" aria-label="Grace hugging a big teddy bear, as her own drawing and as a photo"><img class="duo-draw" src="stickers/me-draw.webp" alt=""><img class="duo-real" src="stickers/me-real.webp" alt=""></span>`;
+const stk = (name) => name === "girl" ? DUO : `<img class="stk s-${name}" src="stickers/${name}.png" alt="">`;
 const CLOCK = `<div class="w clock" data-clock></div>`;
 const banner = (b) => `<div class="widgets"><div class="perch on-corner"><div class="w title-card"><span class="hero-stk">${stk(b.art)}</span><div class="title-text"><span class="crumb">Home / <b>${b.crumb}</b></span><h2>${b.title}</h2><p>${b.line}</p></div></div>${stk(b.extra[0])}</div><div class="perch on-top">${CLOCK}${stk(b.extra[1])}</div></div>`;
 

@@ -125,3 +125,28 @@ html.intro-on .idcard :is(img, li, .id-name) { animation-play-state: paused; }
 @keyframes meUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @media (max-width: 760px) { @keyframes meIn { 0% { opacity: 0; transform: scale(.5) rotate(-14deg); border-radius: 50%; } 45% { opacity: 1; transform: scale(1.08) rotate(3deg); border-radius: 50%; } 100% { opacity: 1; transform: none; border-radius: 16px; } } }
 @media (prefers-reduced-motion: reduce) { .id-photo img, .id-photo:hover img, .id-name, .idcard li { animation: none; } }
+
+/* ---------- Grace + bear: the drawing turns into the real photo with a little hug, then back ---------- */
+.stk.duo { display: grid; aspect-ratio: 693 / 985; }
+.stk.duo img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: contain; border-radius: 0; transform-origin: 50% 100%; -webkit-mask-size: 100% 220%; mask-size: 100% 220%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; animation: duoSwap 10s ease-in-out infinite; }
+.stk.duo .duo-draw { -webkit-mask-image: linear-gradient(to top, #0000 46%, #000 54%); mask-image: linear-gradient(to top, #0000 46%, #000 54%); }
+.stk.duo .duo-real { -webkit-mask-image: linear-gradient(to top, #000 46%, #0000 54%); mask-image: linear-gradient(to top, #000 46%, #0000 54%); }
+.title-card .hero-stk .stk.duo { width: 150px; height: auto; margin-top: -8px; }
+.duo:hover img { animation-play-state: paused; }
+@keyframes duoSwap {
+  0%, 38% { -webkit-mask-position: 0 0; mask-position: 0 0; transform: none; }
+  20% { transform: rotate(-1.2deg); }
+  41% { transform: scale(1.05, .94); }
+  45% { transform: scale(.98, 1.03) rotate(1deg); }
+  48%, 88% { -webkit-mask-position: 0 100%; mask-position: 0 100%; transform: none; }
+  68% { transform: rotate(1.2deg); }
+  91% { transform: scale(1.05, .94); }
+  95% { transform: scale(.98, 1.03) rotate(-1deg); }
+  98%, 100% { -webkit-mask-position: 0 0; mask-position: 0 0; transform: none; }
+}
+@media (max-width: 760px) { .title-card .hero-stk .stk.duo { width: 100px; margin-top: 0; } }
+@media (prefers-reduced-motion: reduce) { .stk.duo img { animation: none; } }
+.collab > .stk.duo { left: 2.5%; height: 310px; }
+@media (max-width: 1150px) and (min-width: 761px) { .collab > .stk.duo { left: 10px; bottom: 14px; height: 200px; } }
+@media (max-width: 760px) { .hero-stk:has(.duo) { height: 146px; } .title-card .hero-stk .stk.duo { width: 102px; } .collab > .stk.duo { height: 230px; } }
+@media (max-width: 860px) and (min-width: 761px) { .collab > .stk.duo { height: 140px; } }
