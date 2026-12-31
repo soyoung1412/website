@@ -90,8 +90,6 @@ const CASES = [
     meta: "2026 · product design · web", shots: ["covers/campuscares-home.jpg", "covers/campuscares-team.jpg", "covers/campuscares-color.jpg"] },
   { link: "case1.html", title: "Braindump", sub: "Pinterest concept · save now, sort later", tag: "case study", cover: "work/braindump/v2/cover.jpg", w: 1368, h: 1012,
     meta: "2026 · product design · user research", shots: ["braindump/v2/cover.jpg", "covers/braindump-final.jpg", "covers/braindump-midfi.jpg"] },
-  { link: "case3.html", title: "Sticker Journal", sub: "Personal project · a daily journal you can decorate", tag: "personal project", cover: "work/covers/journal-home.jpg", w: 1400, h: 875,
-    meta: "2026 · product design · web dev", shots: ["covers/journal-home.jpg", "covers/journal-goals.jpg", "covers/journal-stickers.jpg"] },
   // { link: "case2.html", title: "Second project", sub: "Product design", cover: "work/case2.jpg", w: 1200, h: 1500 },
 ];
 const SOON = { link: "", title: "Coming soon", sub: "More case studies on the way", tag: "case study", color: "#fbe3e8", soon: true };
