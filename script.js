@@ -1,7 +1,19 @@
 // ---------- My pins ----------
 // Photo pin: [image, width, height, title, section]. To add one, put the image in 
 // and add a line to the right board below (width/height just set its shape).
+// On ART pins a 7th entry shows the title with that line under the picture.
 const ART = [
+  ["photos/grading-before.jpg", 1550, 801, "Colorgrading", "Photos + colorgrading", "", "DaVinci · before"],
+  ["photos/grading-after.jpg", 1800, 931, "Colorgrading", "Photos + colorgrading", "", "DaVinci · after"],
+  ["photos/behind-the-camera.jpg", 1600, 1200, "Behind the camera", "Photos + colorgrading"],
+  ["photos/art-studio.jpg", 780, 566, "Late sun in the art studio", "Photos + colorgrading"],
+  ["photos/evening-walk.jpg", 972, 763, "Evening walk on campus", "Photos + colorgrading"],
+  ["design/drop-no-4.jpg", 1084, 1644, "Matcha and Dubai chewy chocolate drop", "Graphic design · poster"],
+  ["design/zebra-film.jpg", 1320, 1660, "Zebra film poster", "Graphic design · student film"],
+  ["design/stephen-curry.jpg", 1320, 1741, "Stephen Curry", "Graphic design · poster"],
+  ["fine/three-friends.jpg", 1320, 1179, "Three friends under the trees", "Fine art · digital"],
+  ["fine/bike-ride.jpg", 1320, 1040, "Bike ride under a blue sky", "Fine art · digital"],
+  ["fine/night-portrait.jpg", 986, 1078, "Portrait on the street at night", "Fine art · digital"],
   ["friends/f1.jpg", 974, 1000, "Phoebe", "Portraits for my friends"],
   ["design/d10.jpg", 946, 1200, "Zebra screening poster", "Graphic design · student film"],
   ["hs/h1.jpg", 1400, 1108, "Leaping fish", "High school art"],
@@ -74,7 +86,7 @@ const T = {
 };
 const ME = ["about/headshot.jpg", 900, 900, "Grace", "About me"];
 
-const photo = (p, board) => ({ src: "" + p[0], w: p[1], h: p[2], title: p[3], sub: p[5] || p[4], cap: p[5], board });
+const photo = (p, board) => ({ src: "" + p[0], w: p[1], h: p[2], title: p[3], sub: p[6] || p[5] || p[4], cap: p[5], section: p[4], named: !!p[6], board });
 const text = (key, board) => ({ ...T[key], key, board });
 const art = ART.map((p) => photo(p, "Art work"));
 const japan = JAPAN.map((p) => photo(p, "Japan vibes"));
@@ -96,13 +108,13 @@ const SOON = { link: "", title: "Coming soon", sub: "More case studies on the wa
 const work = CASES.map((c) => ({ ...c, board: "Work" }));
 
 // ---------- Art work: Pinterest-style boards ----------
-// Each board collects the art pins whose section starts with "from". The first three are the cover.
+// Each board collects the art pins whose section starts with "from" (or "also"). The first three are the cover, unless "cover" says which.
 const ART_BOARDS = [
   { key: "community", name: "Drawings for my community", from: "Portraits" },
   { key: "design", name: "Graphic design", from: "Graphic design" },
-  { key: "fine", name: "Fine art", from: "High school art" },
-  { key: "photo", name: "Photography", from: "Photos" },
-].map((b) => ({ ...b, pins: art.filter((p) => p.sub.startsWith(b.from)) }));
+  { key: "fine", name: "Fine art", from: "Fine art", also: "High school art" },
+  { key: "photo", name: "Photography", from: "Photos", cover: [1, 2, 3] },
+].map((b) => ({ ...b, pins: art.filter((p) => p.section.startsWith(b.from) || (b.also && p.section.startsWith(b.also))) }));
 
 // ---------- "When I'm not designing, I'm probably…" (About me): Pinterest-style boards ----------
 // pins: loose pins, [image, width, height, what it shows]. sections: smaller boards inside a board.
@@ -249,7 +261,7 @@ function pinEl(p) {
         ${cap ? `<span class="pin-over"><b>${cap}</b></span>` : ""}
         <span class="pin-hover"><b>open ↗</b></span>
       </button>
-      ${p.bare || p.cap || p.board === "Art work" || p.board === "Japan vibes" ? "" : `<div class="pin-cap"><b>${p.title}</b><span>${p.sub}</span></div>`}`;
+      ${p.bare || p.cap || (p.board === "Art work" && !p.named) || p.board === "Japan vibes" ? "" : `<div class="pin-cap"><b>${p.title}</b><span>${p.sub}</span></div>`}`;
     el.querySelector("button").addEventListener("click", () => openViewer(p));
   }
   return el;
@@ -281,7 +293,7 @@ function renderCovers() {
   empty.hidden = true;
   board.innerHTML = `<div class="covers">${ART_BOARDS.map((b) => `
     <a class="cover" href="#art/${b.key}">
-      <span class="cover-imgs">${b.pins.slice(0, 3).map((p) => `<img src="${p.src}" alt="" loading="lazy">`).join("")}</span>
+      <span class="cover-imgs">${(b.cover || [0, 1, 2]).map((i) => b.pins[i]).map((p) => `<img src="${p.src}" alt="" loading="lazy">`).join("")}</span>
       <b>${b.name}</b><span>${b.pins.length} Pins</span>
     </a>`).join("")}</div>`;
 }

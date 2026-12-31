@@ -54,7 +54,7 @@ h3, h4 { color: var(--cream); }
 .pin-img, .strip-imgs img, .strip-imgs i { background: #1d0607; }
 .pin-img:hover, .cover:hover .cover-imgs, .cover:hover .strip-imgs { box-shadow: 0 0 0 2px var(--peach), var(--lift); }
 .cover b, .pin-cap b, .board-head h2, .life h3 { color: var(--cream); } .cover span, .pin-cap span, .board-head > span { color: var(--soft-text); }
-.board-head > a { color: var(--peach); }
+.board-head > a { background: var(--wine); color: var(--cream); border-color: var(--peach); }
 
 /* ---------- home: about ---------- */
 .hello-text p { color: var(--soft-text); } .hello-text p b, mark { color: var(--cream); }
