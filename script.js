@@ -268,7 +268,7 @@ function renderAbout() {
           <ul>
             <li><i>♡</i>Information Science</li>
             <li><i>☆</i>UX</li>
-            <li><i>♪</i>Cognitive Science</li>
+            <li><i>♪</i>Fine Arts</li>
             <li><i>✿</i>Cornell</li>
           </ul>
         </aside>
@@ -276,7 +276,7 @@ function renderAbout() {
           <span class="crumb">Home / <b>About me</b></span>
           <h2>hi, I'm <span class="title-script">Grace</span></h2>
           <div class="widgets">${CLOCK}</div>
-          <p>I'm currently a sophomore at Cornell studying Information Science with a UX concentration and a minor in Cognitive Science. <b>I come from fine arts, and now I want to turn those inspirations into things I can build for others to actually use.</b></p>
+          <p>I'm currently a sophomore at Cornell studying Information Science with a UX concentration and a minor in Fine Arts. <b>I come from fine arts, and now I want to turn those inspirations into things I can build for others to actually use.</b></p>
         </div>
       </div>
       ${livedMap()}
