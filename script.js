@@ -50,13 +50,11 @@ const art = ART.map((p) => photo(p, "Art work"));
 // ---------- Case studies (the Work board) ----------
 // Each one is a pin that opens its own page. To add a case study: copy case-template.html,
 // rename it (case2.html), then add a line here. cover: an image in work/, or leave it
-// out to get a coloured cover with the title on it. The order here is the order on the page (01, 02, 03).
+// out to get a coloured cover with the title on it. The order here is the order on the page (01, 02).
 // shots: the windows on the Work tab, big one first (three, or just one). Put phone screens in [ ] to show them side by side (.mp4 plays, with the .jpg of the same name as its first picture).
 const CASES = [
   { link: "case1.html", title: "Braindump", sub: "Pinterest concept · save now, sort later", tag: "case study", cover: "work/braindump/v2/cover.jpg", w: 1368, h: 1012,
     meta: "2026 · product design · user research", shots: [["braindump/v2/save.mp4", "braindump/v2/sort.mp4"]] },
-  // NAVER: an empty spot for now. When the page is ready, add link: "naver.html" and shots like the others, and delete slot.
-  { slot: true, title: "NAVER proposal", sub: "Case study in progress", meta: "product design · coming soon" },
   { link: "case2.html", title: "CampusCares", sub: "Volunteer platform redesign · in progress", tag: "case study", cover: "work/covers/campuscares-home.jpg", w: 1400, h: 875, wip: true,
     meta: "2026 · product design · web", shots: ["covers/campuscares-home.jpg", "covers/campuscares-team.jpg", "covers/campuscares-color.jpg"] },
 ];
@@ -198,13 +196,12 @@ function renderWork() {
         <b>${p.title}</b>
         <span>${p.sub.replace(" · in progress", "")}</span>
         <small>${p.meta}</small>
-        ${p.slot ? "" : `<span class="proj-go">View case study <i aria-hidden="true">→</i></span>`}
+        <span class="proj-go">View case study <i aria-hidden="true">→</i></span>
       </span>`;
   board.innerHTML = `<div class="work-page">
     <p class="label">projects</p>
-    <div class="projects">${work.map((p, i) => p.slot
-    ? `<div class="proj slot"><span class="proj-vis"><span class="pwin front"><span class="pwin-bar"><i></i><i></i><i></i></span><span class="slot-box">NAVER</span></span></span>${text(p, i)}</div>`
-    : `<a class="proj" href="${p.link}"><span class="proj-vis${p.shots.length > 1 ? " stack" : ""}">${p.shots.map((x, n) => win(x, n ? "back" : "front")).join("")}</span>${text(p, i)}</a>`).join("")}</div>
+    <div class="projects">${work.map((p, i) =>
+    `<a class="proj" href="${p.link}"><span class="proj-vis${p.shots.length > 1 ? " stack" : ""}">${p.shots.map((x, n) => win(x, n ? "back" : "front")).join("")}</span>${text(p, i)}</a>`).join("")}</div>
     ${artWorks()}
     ${experience()}
     ${closing()}

@@ -230,8 +230,6 @@ html.intro-on .idcard :is(img, li, .id-name) { animation-play-state: paused; }
 .work-page .proj-text small { font-size: 15px; letter-spacing: .03em; }
 .work-page .proj-text .proj-go { margin-top: 8px; font-size: 16px; font-weight: 700; color: var(--peach); }
 .proj-go i { display: inline-block; font-style: normal; transition: transform .25s ease; } .proj:hover .proj-go i { transform: translateX(6px); }
-.slot .pwin, .proj.slot:hover .front { background: none; border: 2px dashed rgba(255, 202, 145, .4); box-shadow: none; transform: none; } .slot .pwin-bar { opacity: .5; }
-.slot-box { display: grid; place-items: center; aspect-ratio: 16 / 8.6; font: 700 clamp(22px, 3vw, 36px) var(--head); letter-spacing: .14em; color: rgba(255, 202, 145, .5); }
 
 /* ---------- Art works: four frosted folders, pictures changing on the front ---------- */
 .aw { margin-top: 130px; }
