@@ -9,40 +9,56 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Chewy&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=105">
-<link rel="stylesheet" href="theme.css?v=5">
+<link rel="stylesheet" href="theme.css?v=17">
 <link rel="stylesheet" href="lettering.css?v=6">
+<link rel="stylesheet" href="opening.css?v=3">
 </head>
 <body>
 
-<!-- Loading intro: plays once per visit, click or press a key to skip -->
-<div id="intro" aria-hidden="true">
-  <span class="stk duo intro-duo"><img class="duo-draw" src="stickers/me-draw.webp" alt=""><img class="duo-real" src="stickers/me-real.webp" alt=""></span>
-  <div class="w clock" data-clock></div>
-  <h1 class="intro-title">Grace's Pinterest</h1>
-  <p class="intro-load">LOADING<i></i><i></i><i></i></p>
-  <div class="intro-bar"><b></b></div>
-</div>
+<!-- Opening: curtains, 3 2 1, then the title. It is the first screen of the page; scroll down or click to go in. -->
+<section id="opening" aria-label="Opening">
+  <span class="op-sky" aria-hidden="true"><span class="sky"></span><span class="far"></span><span class="mid"></span><span class="near"></span></span>
+  <span class="op-cur op-l" aria-hidden="true"></span><span class="op-cur op-r" aria-hidden="true"></span>
+  <span class="op-count" aria-hidden="true"><i></i><b>3</b><b>2</b><b>1</b></span>
+  <div class="op-top"><span>information science @ cornell · fine arts background</span><span>©2027</span></div>
+  <div class="op-stage"><span class="stk duo op-duo" aria-hidden="true"><img class="duo-draw" src="stickers/me-draw.webp" alt=""><img class="duo-real" src="stickers/me-real.webp" alt=""></span></div>
+  <p class="op-name" id="opName" role="img" aria-label="Grace Beck"><span>grace</span> <span>beck</span></p>
+  <div class="op-foot"><nav aria-label="Go to"><a href="#work">work ↓</a><a href="#art">art work ↓</a><a href="#about">about me ↓</a></nav><span><a href="https://www.linkedin.com/in/seoyeong-beck-3600ab377/" target="_blank" rel="noopener">linkedin</a><a href="mailto:sb2764@cornell.edu">email</a></span></div>
+</section>
 <script>
   (function () {
-    var el = document.getElementById("intro"), seen = false;
-    try { seen = sessionStorage.getItem("intro"); sessionStorage.setItem("intro", "1"); } catch (e) {}
-    if (seen) { el.remove(); return; }
-    document.documentElement.classList.add("intro-on");
-    var t0 = Date.now(), done = false;
-    var min = matchMedia("(prefers-reduced-motion: reduce)").matches ? 700 : 3400;
-    function hide() {
-      if (done) return;
-      done = true;
-      el.classList.add("out");
-      document.documentElement.classList.remove("intro-on");
-      dispatchEvent(new Event("introdone"));
-      setTimeout(function () { el.remove(); }, 800);
+    var el = document.getElementById("opening"), name = document.getElementById("opName"), seen = location.hash.length > 1;
+    try { seen = seen || sessionStorage.getItem("intro"); sessionStorage.setItem("intro", "1"); } catch (e) {}
+    var n = 0;
+    name.querySelectorAll("span").forEach(function (w) {
+      w.innerHTML = w.textContent.split("").map(function (c) { return '<i style="--n:' + n++ + '">' + c + "</i>"; }).join("");
+    });
+    function fit() { // the name fills the screen from side to side, whatever the font or screen size
+      name.style.fontSize = "100px";
+      var wide = 0, parts = name.children, row = getComputedStyle(parts[0]).display === "block";
+      [].forEach.call(parts, function (w) { var l = w.lastChild, x = l.offsetLeft + l.offsetWidth - w.firstChild.offsetLeft; wide = row ? Math.max(wide, x) : wide + x; });
+      if (!row) wide += 24;
+      name.style.fontSize = Math.min(98 * name.clientWidth / wide, innerHeight * (row ? .27 : .46)) + "px";
     }
-    addEventListener("load", function () { setTimeout(hide, Math.max(0, min - (Date.now() - t0))); });
-    setTimeout(hide, 5000);
-    el.addEventListener("click", hide);
-    addEventListener("keydown", hide, { once: true });
+    fit();
+    addEventListener("resize", fit);
+    if (document.fonts) document.fonts.load('italic 500 100px "Bodoni Moda"').then(fit, fit);
+
+    // The opening is the first screen of the page: scroll down to the pins, scroll up to see it again.
+    window.toPage = function (smooth) { scrollTo({ top: el.offsetHeight, behavior: smooth ? "smooth" : "instant" }); };
+    var calm = matchMedia("(prefers-reduced-motion: reduce)").matches, nav = performance.getEntriesByType("navigation")[0];
+    el.addEventListener("click", function (e) {
+      var a = e.target.closest("a");
+      if (a && !a.hash) return;
+      if (a) { e.preventDefault(); if (location.hash !== a.hash) { history.pushState(null, "", a.hash); setBoard(); } }
+      toPage(!calm);
+    });
+    new IntersectionObserver(function (es) { el.classList.toggle("away", !es[0].isIntersecting); }).observe(el); // the sky rests while it is off screen
+    if (!seen) return;
+    el.classList.add("still"); // already watched: no curtains again, start at the pins
+    if (!nav || nav.type === "navigate") addEventListener("DOMContentLoaded", function () { toPage(); });
   })();
 </script>
 
@@ -50,7 +66,6 @@
 <nav class="rail" aria-label="Boards">
   <a class="rail-logo" href="#work"><img src="about/avatar-headshot.jpg" alt="Seoyeong Beck home"></a>
   <a href="#work" data-board="work"><svg viewBox="0 0 62 62" aria-hidden="true"><rect x="12" y="21" width="38" height="28" rx="7" fill="#fff"/><path d="M24 21v-3q0-4 4-4h6q4 0 4 4v3" fill="none" stroke="#fff" stroke-width="4.5"/><path d="M12 33h38" class="k" stroke-width="3"/><rect x="27.500" y="30" width="7" height="7" rx="2" class="kf"/></svg>Work</a>
-  <a href="#japan" data-board="japan"><svg viewBox="0 0 62 62" aria-hidden="true"><path d="M10 15q21 6 42 0v7q-21 4-42 0z" fill="#fff"/><path d="M15 31h32M20 22v27M42 22v27" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/></svg>Japan</a>
   <a href="#art" data-board="art"><svg viewBox="0 0 62 62" aria-hidden="true"><path d="M31 12c12 0 20 8 20 18 0 7-5 10-10 10h-4c-4 0-5 3-3 6 2 4-1 5-4 5-11 0-19-9-19-20 0-11 9-19 20-19z" fill="#fff"/><g class="kf"><circle cx="21" cy="31" r="3.200"/><circle cx="26" cy="21.500" r="3.200"/><circle cx="36.500" cy="21" r="3.200"/><circle cx="43" cy="29" r="3.200"/></g></svg>Art</a>
   <a href="#about" data-board="about"><svg viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="23" r="9" fill="#fff"/><path d="M13 49q1-14 18-14t18 14z" fill="#fff"/></svg>About</a>
 </nav>
@@ -58,27 +73,20 @@
 <div class="page">
   <div class="flourish" aria-hidden="true">Grace</div>
   <header class="top">
-    <label class="search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-      <input id="search" type="search" placeholder="Search my pins" autocomplete="off">
-    </label>
+    <nav class="tabs" aria-label="Boards">
+      <a href="#work" data-board="work">Work</a>
+      <a href="#art" data-board="art">Art work</a>
+      <a href="#about" data-board="about">About me</a>
+    </nav>
     <a class="me" href="#about" aria-label="About me"><img src="about/avatar-headshot.jpg" alt=""></a>
   </header>
-
-  <nav class="tabs" aria-label="Boards">
-    <a href="#work" data-board="work">Work</a>
-    <a href="#japan" data-board="japan">Japan vibes</a>
-    <a href="#art" data-board="art">Art work</a>
-    <a href="#about" data-board="about">About me</a>
-  </nav>
 
   <main>
     <h1 class="sr">Seoyeong Beck — portfolio</h1>
     <div class="board" id="board"></div>
-    <p class="empty" id="empty" hidden>No pins match that search.</p>
   </main>
 
-  <footer>© <span id="year"></span> Seoyeong Beck · imsoyoung.com · stickers by @ariebunz</footer>
+  <footer>© <span id="year"></span> Seoyeong Beck · imsoyoung.com</footer>
 </div>
 
 <!-- Pin viewer: opens when you click a pin -->
@@ -112,8 +120,8 @@
     allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
 </div>
 
-<script src="script.js?v=71"></script>
+<script src="script.js?v=84"></script>
 <script src="dot.js?v=2"></script>
-<script src="lettering.js?v=5"></script>
+<script src="lettering.js?v=6"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 (function () {
   // Names and page titles get the full tilted look. Sentence headings get the calmer one.
   const BIG = ".title-card h2, .hello-text h2, .id-name, .hero-word b, .intro-title, .pj > h1, .pj h1, .exp h3, .board-head > h2";
-  const LINE = "main h1, main h2, .collab h3, .life > h3";
+  const LINE = "main h1, main h2, .collab h3, .life > h3, .lived > h3";
   const SKIP = ".sr, .lt *, dialog *";
   const TILT = [-5, 3, -2, 5, -4, 2, 4, -3], DROP = [2, -3, 1, -2, 3, -1, -3, 2];
 
