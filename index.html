@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Chewy&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=105">
-<link rel="stylesheet" href="theme.css?v=17">
+<link rel="stylesheet" href="theme.css?v=20">
 <link rel="stylesheet" href="lettering.css?v=6">
 <link rel="stylesheet" href="opening.css?v=3">
 </head>
@@ -25,7 +25,7 @@
   <div class="op-top"><span>information science @ cornell · fine arts background</span><span>©2027</span></div>
   <div class="op-stage"><span class="stk duo op-duo" aria-hidden="true"><img class="duo-draw" src="stickers/me-draw.webp" alt=""><img class="duo-real" src="stickers/me-real.webp" alt=""></span></div>
   <p class="op-name" id="opName" role="img" aria-label="Grace Beck"><span>grace</span> <span>beck</span></p>
-  <div class="op-foot"><nav aria-label="Go to"><a href="#work">work ↓</a><a href="#art">art work ↓</a><a href="#about">about me ↓</a></nav><span><a href="https://www.linkedin.com/in/seoyeong-beck-3600ab377/" target="_blank" rel="noopener">linkedin</a><a href="mailto:sb2764@cornell.edu">email</a></span></div>
+  <div class="op-foot"><nav aria-label="Go to"><a href="#work">work ↓</a><a href="#art">art works ↓</a><a href="#about">about me ↓</a></nav><span><a href="https://www.linkedin.com/in/seoyeong-beck-3600ab377/" target="_blank" rel="noopener">linkedin</a><a href="mailto:sb2764@cornell.edu">email</a></span></div>
 </section>
 <script>
   (function () {
@@ -53,7 +53,7 @@
       var a = e.target.closest("a");
       if (a && !a.hash) return;
       if (a) { e.preventDefault(); if (location.hash !== a.hash) { history.pushState(null, "", a.hash); setBoard(); } }
-      toPage(!calm);
+      if (!seePart(null, !calm)) toPage(!calm);
     });
     new IntersectionObserver(function (es) { el.classList.toggle("away", !es[0].isIntersecting); }).observe(el); // the sky rests while it is off screen
     if (!seen) return;
@@ -62,20 +62,11 @@
   })();
 </script>
 
-<!-- Left rail (a bottom bar on phones): one icon per board -->
-<nav class="rail" aria-label="Boards">
-  <a class="rail-logo" href="#work"><img src="about/avatar-headshot.jpg" alt="Seoyeong Beck home"></a>
-  <a href="#work" data-board="work"><svg viewBox="0 0 62 62" aria-hidden="true"><rect x="12" y="21" width="38" height="28" rx="7" fill="#fff"/><path d="M24 21v-3q0-4 4-4h6q4 0 4 4v3" fill="none" stroke="#fff" stroke-width="4.5"/><path d="M12 33h38" class="k" stroke-width="3"/><rect x="27.500" y="30" width="7" height="7" rx="2" class="kf"/></svg>Work</a>
-  <a href="#art" data-board="art"><svg viewBox="0 0 62 62" aria-hidden="true"><path d="M31 12c12 0 20 8 20 18 0 7-5 10-10 10h-4c-4 0-5 3-3 6 2 4-1 5-4 5-11 0-19-9-19-20 0-11 9-19 20-19z" fill="#fff"/><g class="kf"><circle cx="21" cy="31" r="3.200"/><circle cx="26" cy="21.500" r="3.200"/><circle cx="36.500" cy="21" r="3.200"/><circle cx="43" cy="29" r="3.200"/></g></svg>Art</a>
-  <a href="#about" data-board="about"><svg viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="23" r="9" fill="#fff"/><path d="M13 49q1-14 18-14t18 14z" fill="#fff"/></svg>About</a>
-</nav>
-
 <div class="page">
   <div class="flourish" aria-hidden="true">Grace</div>
   <header class="top">
     <nav class="tabs" aria-label="Boards">
       <a href="#work" data-board="work">Work</a>
-      <a href="#art" data-board="art">Art work</a>
       <a href="#about" data-board="about">About me</a>
     </nav>
     <a class="me" href="#about" aria-label="About me"><img src="about/avatar-headshot.jpg" alt=""></a>
@@ -86,7 +77,11 @@
     <div class="board" id="board"></div>
   </main>
 
-  <footer>© <span id="year"></span> Seoyeong Beck · imsoyoung.com</footer>
+  <footer>
+    <p>seoul, kr → ithaca, ny</p>
+    <p>off hours: netflix · k-dramas · anime · webtoons</p><!-- change this list any time -->
+    © <span id="year"></span> Seoyeong Beck · imsoyoung.com
+  </footer>
 </div>
 
 <!-- Pin viewer: opens when you click a pin -->
@@ -107,7 +102,7 @@
 </dialog>
 
 
-<script src="script.js?v=85"></script>
+<script src="script.js?v=88"></script>
 <script src="dot.js?v=2"></script>
 <script src="lettering.js?v=6"></script>
 </body>

@@ -20,17 +20,6 @@ h3, h4 { color: var(--cream); }
 
 /* ---------- home: menu, search, tabs ---------- */
 .flourish { color: #7d0412; text-shadow: none; }
-.rail { background: rgba(0, 0, 0, .72); }
-.rail a, .rail a:hover { color: var(--soft-text); } .rail a.active { color: var(--peach); }
-.rail svg { background: #2a0808; --app: var(--soft-text); }
-.rail svg path[fill="#fff"], .rail svg rect[fill="#fff"], .rail svg circle[fill="#fff"] { fill: var(--soft-text); }
-.rail svg path[stroke="#fff"] { stroke: var(--soft-text); }
-.rail .k { stroke: #2a0808; } .rail .kf { fill: #2a0808; }
-.rail a:hover svg { background: var(--deep); }
-.rail a.active svg { background: var(--hot); }
-.rail a.active svg path[fill="#fff"], .rail a.active svg rect[fill="#fff"], .rail a.active svg circle[fill="#fff"] { fill: #fff; }
-.rail a.active svg path[stroke="#fff"] { stroke: #fff; }
-.rail a.active .k { stroke: var(--hot); } .rail a.active .kf { fill: var(--hot); }
 .top, body.on-about .top { background: rgba(0, 0, 0, .6); }
 .tabs a { color: var(--soft-text); } .tabs a:hover { color: var(--cream); } .tabs a.active { color: var(--peach); }
 .tabs a.active::after { background: var(--hot); height: 3px; }
@@ -171,11 +160,9 @@ html.intro-on .idcard :is(img, li, .id-name) { animation-play-state: paused; }
   .proj.solo .proj-text { padding: 0 0 0 clamp(24px, 4vw, 64px); }
 }
 /* Art work tab: one window per board, pictures fade into each other */
-.art-wins .pwin { background: #000; margin-bottom: 10px; }
 .art-show { display: block; position: relative; aspect-ratio: 16 / 11; }
 .art-show img { position: absolute; inset: 0 5% 6%; width: 90%; height: 94%; object-fit: contain; opacity: 0; transform: scale(.96); transition: opacity .9s ease, transform 1.4s ease; }
 .art-show img.on { opacity: 1; transform: none; }
-.art-wins .cover:hover .pwin { box-shadow: 0 0 0 2px var(--peach), var(--lift); }
 @media (prefers-reduced-motion: reduce) { .art-show img { transition: none; } }
 /* Back button: top left, where people look for it. The board's name stays in the middle. */
 .board-head:has(> a) { position: relative; padding-top: 14px; }
@@ -185,10 +172,11 @@ html.intro-on .idcard :is(img, li, .id-name) { animation-play-state: paused; }
 .part { margin-top: 72px; padding-top: 44px; border-top: 1px solid rgba(255, 202, 145, .28); text-align: center; }
 .part[hidden] { display: none; }
 .part h2 { margin: 0; font-size: clamp(28px, 4vw, 40px); } .part > p { margin: 8px 0 26px; color: var(--soft-text); font-size: 16px; }
-.part-pins { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; text-align: left; }
-.part .pin-img img { aspect-ratio: 1.935; object-fit: cover; }
-.part .pin-cap { text-align: center; } .part .pin-cap b { display: none; } .part .pin-cap span { font-size: 16px; font-weight: 600; color: var(--cream); }
-@media (max-width: 760px) { .part { margin-top: 48px; padding-top: 32px; } .part-pins { grid-template-columns: 1fr; } }
+.part:not(.wide) h2 { margin-bottom: 26px; }
+.part-pins { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; text-align: left; }
+.part.wide .part-pins { grid-template-columns: 1fr 1fr; } .part .pin-img img { aspect-ratio: 1; object-fit: cover; } .part.wide .pin-img img { aspect-ratio: 1.935; object-fit: cover; }
+.part .pin-cap { text-align: center; } .part.wide .pin-cap b { display: none; } .part .pin-cap span { font-size: 16px; font-weight: 600; color: var(--cream); }
+@media (max-width: 760px) { .part { margin-top: 48px; padding-top: 32px; } .part-pins { grid-template-columns: 1fr 1fr; } .part.wide .part-pins { grid-template-columns: 1fr; } }
 /* the "open" label on hover was cream on white */
 .pin-hover b { background: var(--peach); color: #3d0207; }
 /* the tabs start right under the menu now that the heading cards are gone */
@@ -224,3 +212,64 @@ html.intro-on .idcard :is(img, li, .id-name) { animation-play-state: paused; }
 .top { align-items: center; } .top .tabs { flex: 1; min-width: 0; padding: 12px 4px 14px; }
 /* every photo on the map has the same frame, with or without a label */
 .lived-pics figcaption { min-height: 1.2em; white-space: nowrap; }
+
+/* ---------- Work tab: numbered projects ---------- */
+.work-page { flex: 1; min-width: 0; max-width: 1180px; margin: 0 auto; padding: 18px 0 30px; }
+.label { margin: 0 0 30px; font: 600 15px/1.2 var(--body); letter-spacing: .16em; color: var(--soft-text); }
+.work-page .projects { gap: 120px; padding: 0; }
+.work-page .proj { grid-template-columns: 56% 1fr; grid-template-rows: auto; align-items: center; column-gap: clamp(28px, 4.5vw, 68px); }
+.proj-vis { display: block; position: relative; min-width: 0; }
+.work-page .proj .front { width: 100%; margin: 0; }
+.proj-vis.stack { aspect-ratio: 1.24; }
+.proj-vis.stack .pwin { position: absolute; } .proj-vis.stack .front { left: 0; top: 21%; width: 66%; }
+.proj-vis.stack .back { right: 0; top: 0; width: 54%; } .proj-vis.stack .back + .back { top: auto; bottom: 0; }
+.work-page .proj-text { padding: 0; gap: 12px; }
+.work-page .proj-n { font-size: 17px; letter-spacing: .06em; }
+.work-page .proj-text b { font-size: clamp(32px, 3.3vw, 44px); }
+.work-page .proj-text > span:not(.proj-n) { font-size: 19px; }
+.work-page .proj-text small { font-size: 15px; letter-spacing: .03em; }
+.work-page .proj-text .proj-go { margin-top: 8px; font-size: 16px; font-weight: 700; color: var(--peach); }
+.proj-go i { display: inline-block; font-style: normal; transition: transform .25s ease; } .proj:hover .proj-go i { transform: translateX(6px); }
+.slot .pwin, .proj.slot:hover .front { background: none; border: 2px dashed rgba(255, 202, 145, .4); box-shadow: none; transform: none; } .slot .pwin-bar { opacity: .5; }
+.slot-box { display: grid; place-items: center; aspect-ratio: 16 / 8.6; font: 700 clamp(22px, 3vw, 36px) var(--head); letter-spacing: .14em; color: rgba(255, 202, 145, .5); }
+
+/* ---------- Art works: four frosted folders, pictures changing on the front ---------- */
+.aw { margin-top: 130px; }
+.folders { display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px 46px; padding-right: 12px; }
+.folder { position: relative; display: block; text-decoration: none; color: var(--ink2); border-radius: 18px; }
+.fo-back { position: absolute; inset: 0 -9px 0 9px; border-radius: 18px; background: color-mix(in srgb, var(--tint) 84%, #fff); box-shadow: 0 18px 40px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(255, 255, 255, .16); }
+.fo-cover { position: relative; z-index: 3; display: grid; gap: 2px; padding: 14px 14px 18px; border-radius: 18px; transform-origin: 0 50%; transform: perspective(1100px) rotateY(0deg); transition: transform .6s cubic-bezier(.3, .9, .3, 1);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--tint) 97%, transparent) 30%, color-mix(in srgb, var(--tint) 76%, transparent)); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .24); }
+.fo-cover .art-show { aspect-ratio: 1 / 1.04; border-radius: 9px; overflow: hidden; margin-bottom: 14px; background: #0003; }
+.fo-cover .art-show img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fo-cover b { font: 700 19px/1.2 var(--head); padding: 0 4px; } .fo-cover small { font: 600 14.5px/1.3 var(--body); padding: 0 4px; }
+.fo-stamp { position: absolute; z-index: 1; right: 14px; top: 12%; width: 56%; aspect-ratio: .78; padding: 10px; box-sizing: border-box; background: #FBF3E2; transition: transform .6s cubic-bezier(.25, 1.15, .4, 1);
+  -webkit-mask: radial-gradient(circle, #0000 3.6px, #000 4.2px) -7px -7px / 14px 14px round, linear-gradient(#000 0 0) center / calc(100% - 12px) calc(100% - 12px) no-repeat; mask: radial-gradient(circle, #0000 3.6px, #000 4.2px) -7px -7px / 14px 14px round, linear-gradient(#000 0 0) center / calc(100% - 12px) calc(100% - 12px) no-repeat; }
+.fo-stamp + .fo-stamp { z-index: 2; top: 34%; }
+.fo-stamp img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.folder:hover .fo-cover, .folder:focus-visible .fo-cover { transform: perspective(1100px) rotateY(-24deg); }
+.folder:hover .fo-stamp, .folder:focus-visible .fo-stamp { transform: translateX(34px) rotate(7deg); } .folder:hover .fo-stamp + .fo-stamp, .folder:focus-visible .fo-stamp + .fo-stamp { transform: translateX(28px) rotate(-5deg); }
+@media (max-width: 1120px) { .folders { gap: 36px 30px; } .fo-cover b { font-size: 17px; } }
+@media (max-width: 860px) {
+  .work-page { padding-top: 6px; } .label { margin-bottom: 16px; }
+  .work-page .projects { gap: 72px; } .work-page .proj { grid-template-columns: 1fr; row-gap: 20px; } .work-page .proj-text { padding: 0 4px; gap: 7px; }
+  .aw { margin-top: 84px; } .folders { grid-template-columns: 1fr 1fr; gap: 26px 24px; padding-right: 10px; } .fo-cover { padding: 10px 10px 14px; } .fo-cover b { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .fo-cover, .fo-stamp, .proj-go i { transition: none; } }
+
+/* no side menu: the menu at the top does that job */
+:root { --rail: 0px !important; }
+.page { max-width: 1440px; margin-inline: auto; }
+@media (max-width: 760px) { .page { padding-bottom: 20px; } }
+
+/* ---------- footer, and the empty polaroid on the map ---------- */
+footer p { margin: 0 0 8px; font-size: 15px; } footer p:first-child { color: var(--peach); font-weight: 600; }
+.no-pic { display: block; aspect-ratio: 1; border-radius: 4px; background: #e9dcc6; box-shadow: inset 0 0 0 1px #0000001a; }
+.fo-cover { height: 100%; box-sizing: border-box; align-content: start; }
+.aw, .part { scroll-margin-top: 84px; } .work-page .exp { margin: 120px 0 20px; }
+@media (max-width: 760px) { .work-page .exp { margin-top: 72px; } }
+/* closing card: Grace + bear and one line, nothing else */
+.work-page .collab.bye { display: flex; align-items: center; justify-content: center; gap: clamp(24px, 6vw, 90px); box-sizing: border-box; margin: 90px 0 10px; padding: 34px 32px; text-align: center; }
+.collab.bye > .stk.duo { position: relative; inset: auto; flex: none; height: 270px; margin: 0; }
+@media (max-width: 760px) { .work-page .collab.bye { flex-direction: column; gap: 18px; margin-top: 56px; padding: 30px 14px 34px; } .collab.bye > .stk.duo { height: 220px; } }
+.collab.bye h3 { white-space: nowrap; } @media (max-width: 760px) { .collab.bye h3 { font-size: clamp(22px, 7.2vw, 34px); } }
