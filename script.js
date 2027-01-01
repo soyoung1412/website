@@ -272,7 +272,6 @@ function renderAbout() {
       </section>
       <div class="about-btns">
         <a class="about-btn" href="#work">See my work</a>
-        <button class="about-btn" data-play>My playlist ♫</button>
       </div>
     </article>`;
 }
@@ -372,18 +371,6 @@ viewer.addEventListener("touchend", (e) => {
   if (Math.abs(dx) > 50) showPin(vAt + (dx < 0 ? 1 : -1));
 });
 
-// ---------- Playlist: load Spotify only when first opened; hiding keeps the music going ----------
-const radioBtn = document.getElementById("radioBtn");
-const player = document.getElementById("player");
-const playerFrame = document.getElementById("playerFrame");
-function setPlayer(show) {
-  if (show && !playerFrame.src) playerFrame.src = playerFrame.dataset.src;
-  player.hidden = !show;
-  radioBtn.setAttribute("aria-expanded", String(show));
-}
-radioBtn.addEventListener("click", () => setPlayer(player.hidden));
-document.getElementById("playerHide").addEventListener("click", () => setPlayer(false));
-board.addEventListener("click", (e) => { if (e.target.closest("[data-play]")) setPlayer(true); });
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
