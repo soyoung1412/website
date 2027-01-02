@@ -85,23 +85,9 @@ ART_BOARDS.forEach((b) => { SUBS["art/" + b.key] = { name: b.name, back: ["art",
 const esc = (t) => t.replace(/</g, "&lt;");
 const pinCount = (n) => n + (n === 1 ? " Pin" : " Pins");
 
-// ---------- Grace + bear, and the clock on the About me page ----------
+// ---------- Grace + bear ----------
 // Grace hugging her bear: her own drawing and the real photo take turns (see .duo in theme.css)
 const DUO = `<span class="stk s-girl duo" role="img" aria-label="Grace hugging a big teddy bear, as her own drawing and as a photo"><img class="duo-draw" src="stickers/me-draw.webp" alt=""><img class="duo-real" src="stickers/me-real.webp" alt=""></span>`;
-const CLOCK = `<div class="w clock" data-clock></div>`;
-
-// Fills every clock on the page: time, month, and this week with today in black
-function tick() {
-  const now = new Date();
-  const week = [..."SMTWTFS"].map((d, i) => {
-    const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay() + i).getDate();
-    return `<span>${d}<em${i === now.getDay() ? ' class="on"' : ""}>${day}</em></span>`;
-  }).join("");
-  const html = `<b>${now.getHours()}:${String(now.getMinutes()).padStart(2, "0")}</b><small>${now.toLocaleString("en", { month: "long" })}</small><div class="week">${week}</div>`;
-  document.querySelectorAll("[data-clock]").forEach((el) => { if (el.innerHTML !== html) el.innerHTML = html; });
-}
-tick();
-setInterval(tick, 5000);
 
 // ---------- Board: masonry columns, each pin goes in the shortest column ----------
 const board = document.getElementById("board");
@@ -231,21 +217,16 @@ function playShows(pace) {
     next.classList.add("on");
   }, pace);
 }
-// The map on About me: places I've lived, west to east. pics: [image, caption, description], as many as you like. No caption: leave it "" and describe the photo in the third spot. No picture yet: ["", ""] shows an empty polaroid.
+// The globe on About me (drawn by globe.js): places I've lived, west to east. at: latitude, longitude. tall: how high the little buildings are. north: no buildings above this latitude. label: name above or below the heart. pics: [image, caption, description], as many as you like. No caption: leave it "" and describe the photo in the third spot. No picture yet: ["", ""] shows an empty polaroid.
 const LIVED = [
-  { name: "Shanghai", line: "when I was really young", pics: [["", ""]] },
-  { name: "South Korea", line: "grew up here", pics: [["japan/j17.jpg", "manga cafe"], ["japan/j34.jpg", "karaoke"], ["japan/j9.jpg", "photobooth"], ["japan/j30.jpg", "pink cream soda"]] },
-  { name: "Bay Area", line: "and here", pics: [["japan/j26.jpg", "", "Boba at night"], ["photos/california-murals.jpg", "", "Standing by painted murals on a sidewalk"], ["photos/bay-area-friends.jpg", "", "Brunch outside with friends"], ["photos/california-sunset.jpg", "", "Orange sunset over trees and a green hill"]] },
-  { name: "Ithaca", line: "here now, at Cornell", pics: [["japan/j21.jpg", "heart tea cup"], ["photos/evening-walk.jpg", "evening walk"], ["photos/ithaca-camera.jpg", "", "Taking a photo back at the camera, in a Cornell cap and red top"]] },
+  { name: "Shanghai", at: [31.2, 121.4], tall: 1.25, label: "down", line: "when I was really young", pics: [["", ""]] },
+  { name: "South Korea", at: [37.4, 127.2], north: 37.9, tall: 1, label: "up", line: "grew up here", pics: [["japan/j17.jpg", "manga cafe"], ["japan/j34.jpg", "karaoke"], ["japan/j9.jpg", "photobooth"], ["japan/j30.jpg", "pink cream soda"]] },
+  { name: "Bay Area", at: [37.6, -122.1], tall: .8, label: "down", line: "and here", pics: [["japan/j26.jpg", "", "Boba at night"], ["photos/california-murals.jpg", "", "Standing by painted murals on a sidewalk"], ["photos/bay-area-friends.jpg", "", "Brunch outside with friends"], ["photos/california-sunset.jpg", "", "Orange sunset over trees and a green hill"]] },
+  { name: "Ithaca", at: [42.44, -76.5], tall: .5, label: "up", line: "here now, at Cornell", pics: [["japan/j21.jpg", "heart tea cup"], ["photos/evening-walk.jpg", "evening walk"], ["photos/ithaca-camera.jpg", "", "Taking a photo back at the camera, in a Cornell cap and red top"]] },
 ];
-const ROAD = "M-20 120C10 100 40 95 75 95S215 145 292 145S490 85 575 85S775 135 858 135S975 112 1020 100";
 const livedMap = () => `<section class="lived">
         <h3>Places I've lived</h3>
-        <p>I grew up between Korea and California, and I've been collecting little stories from both ever since.</p>
-        <div class="lived-map">
-          <svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><mask id="roadMask" maskUnits="userSpaceOnUse" x="-40" y="0" width="1080" height="200"><path class="road-draw" pathLength="1" d="${ROAD}"/></mask><g mask="url(#roadMask)"><path class="road" d="${ROAD}"/><path class="road-dash" d="${ROAD}"/></g></svg>
-          <ol>${LIVED.map((p, i) => `<li style="--i:${i}"><span class="lived-pin" aria-hidden="true"><i>♥</i></span><b>${p.name}</b><small>${p.line}</small>${p.pics.length ? `<div class="lived-pics">${p.pics.map(([src, cap, alt = ""]) => `<figure>${src ? `<img src="${src}" alt="${alt}" loading="lazy">` : `<span class="no-pic"></span>`}<figcaption>${cap}</figcaption></figure>`).join("")}</div>` : ""}</li>`).join("")}</ol>
-        </div>
+        <div class="lived-map"></div>
       </section>`;
 
 // The About me tab: one centered page (photo card, title, a few paragraphs)
@@ -275,7 +256,6 @@ function renderAbout() {
         <div class="hello-text">
           <span class="crumb">Home / <b>About me</b></span>
           <h2>hi, I'm <span class="title-script">Grace</span></h2>
-          <div class="widgets">${CLOCK}</div>
           <p>I'm currently a sophomore at Cornell studying Information Science with a UX concentration and a minor in Fine Arts. <b>I come from fine arts, and now I want to turn those inspirations into things I can build for others to actually use.</b></p>
         </div>
       </div>
@@ -284,11 +264,11 @@ function renderAbout() {
         <a class="about-btn" href="#work">See my work</a>
       </div>
     </article>`;
+  livedGlobe(board.querySelector(".lived-map"), LIVED);
 }
 
 function render() {
   draw();
-  tick();
 }
 
 function draw() {
@@ -398,6 +378,6 @@ document.getElementById("year").textContent = new Date().getFullYear();
 const collabIO = new IntersectionObserver((entries) => entries.forEach((e) => {
   if (e.isIntersecting) { e.target.classList.add("in"); collabIO.unobserve(e.target); }
 }), { threshold: 0.2 });
-const watchCollab = () => document.querySelectorAll(".collab:not(.in), .spot:not(.in), .lived-map:not(.in)").forEach((el) => collabIO.observe(el));
+const watchCollab = () => document.querySelectorAll(".collab:not(.in), .spot:not(.in)").forEach((el) => collabIO.observe(el));
 new MutationObserver(watchCollab).observe(document.body, { childList: true, subtree: true });
 watchCollab();
