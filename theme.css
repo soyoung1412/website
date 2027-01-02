@@ -276,3 +276,17 @@ footer p { margin: 0 0 8px; font-size: 15px; } footer p:first-child { color: var
 .collab.bye > .stk.duo { position: relative; inset: auto; flex: none; height: 270px; margin: 0; }
 @media (max-width: 760px) { .work-page .collab.bye { flex-direction: column; gap: 18px; margin-top: 56px; padding: 30px 14px 34px; } .collab.bye > .stk.duo { height: 220px; } }
 .collab.bye h3 { white-space: nowrap; } @media (max-width: 760px) { .collab.bye h3 { font-size: clamp(22px, 7.2vw, 34px); } }
+
+/* ---------- Social links: monochrome icon + lowercase mono label (github · linkedin · email) ----------
+   In the footer of index.html and under the About intro (script.js). */
+.social { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 34px; }
+.social a { display: inline-flex; align-items: center; gap: 9px; min-height: 36px; color: var(--soft-text); text-decoration: none; font: 400 15px/1 "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; letter-spacing: -.01em; opacity: .9; transition: opacity .2s ease, color .2s ease; }
+.social a:hover, .social a:focus-visible { color: var(--peach); opacity: 1; }
+.social svg { display: block; flex: none; width: 19px; height: 19px; }
+footer .social { justify-content: center; margin-top: 24px; }
+.about-page .social { margin-top: 2px; }
+@media (max-width: 760px) {
+  .social { gap: 8px 24px; }
+  .social a { font-size: 14px; gap: 8px; }
+  .social svg { width: 17px; height: 17px; }
+}
