@@ -9,23 +9,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Chewy&family=M+PLUS+Rounded+1c:wght@500;700;800&family=DM+Mono:wght@400;500&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=105">
 <link rel="stylesheet" href="theme.css?v=24">
 <link rel="stylesheet" href="lettering.css?v=6">
-<link rel="stylesheet" href="opening.css?v=7">
+<link rel="stylesheet" href="opening.css?v=10">
 </head>
 <body>
 
-<!-- Opening: curtains, 3 2 1, then the title. It is the first screen of the page; scroll down or click to go in. -->
+<!-- Opening: the name and Grace's 3D character. It is the first screen of the page; scroll down or click to go in. -->
 <section id="opening" aria-label="Opening">
   <span class="op-sky" aria-hidden="true"><span class="sky"></span><span class="far"></span><span class="mid"></span><span class="near"></span></span>
-  <span class="op-cur op-l" aria-hidden="true"></span><span class="op-cur op-r" aria-hidden="true"></span>
-  <span class="op-count" aria-hidden="true"><i></i><b>3</b><b>2</b><b>1</b></span>
   <div class="op-top"><span>information science @ cornell · fine arts background</span><span>©2027</span></div>
   <div class="op-stage">
-    <span class="op-cubes" aria-hidden="true"><i style="left:4%;top:9%;--s:40px;--f:#FFE0B5;--m:#FFA85E;--d:#D2762F;--t:7s"></i><i style="left:14%;top:64%;--s:26px;--f:#B8F5DA;--m:#63D6A6;--d:#2E9E76;--t:6s;--dl:-2s"></i><i style="left:86%;top:12%;--s:34px;--f:#D8C8FF;--m:#A288F5;--d:#6B54C6;--t:8s;--dl:-3s"></i><i style="left:79%;top:68%;--s:46px;--f:#FFB5A8;--m:#FF7A6E;--d:#C94A45;--t:7.5s;--dl:-1s"></i><i style="left:71%;top:4%;--s:20px;--f:#FFEEA0;--m:#FFC93F;--d:#C8921E;--t:5.5s;--dl:-2.5s"></i><i style="left:23%;top:4%;--s:18px;--f:#BFE6FF;--m:#6FBBF7;--d:#3A84C2;--t:6.5s;--dl:-1.5s"></i><i style="left:93%;top:46%;--s:18px;--f:#FFEEA0;--m:#FFC93F;--d:#C8921E;--t:6s;--dl:-4s"></i><i style="left:5%;top:38%;--s:22px;--f:#FFB5A8;--m:#FF7A6E;--d:#C94A45;--t:5.8s;--dl:-3.5s"></i></span>
-    <p class="op-name" id="opName" role="img" aria-label="Grace Beck"><span>grace</span> <span>beck</span></p>
+    <p class="op-name" id="opName" role="img" aria-label="Grace Beck"><span>Grace</span> <span>Beck</span></p>
     <div class="op-me"><span class="stk duo op-duo" aria-hidden="true"><img class="duo-draw" src="stickers/me-draw.webp" alt=""><img class="duo-real" src="stickers/me-real.webp" alt=""></span></div>
   </div>
   <div class="op-foot">
@@ -50,12 +47,12 @@
       name.style.fontSize = "100px";
       var wide = 0, parts = name.children, row = getComputedStyle(parts[0]).display === "block";
       [].forEach.call(parts, function (w) { var l = w.lastChild, x = l.offsetLeft + l.offsetWidth - w.firstChild.offsetLeft; wide = row ? Math.max(wide, x) : wide + x; });
-      if (!row) wide += 24;
-      name.style.fontSize = Math.min(94 * name.clientWidth / wide, innerHeight * (row ? .27 : .46)) + "px"; // 94: leaves room for the letters' cube depth
+      if (!row) wide += parseFloat(getComputedStyle(parts[1]).marginLeft) + 24; // the gap where she stands
+      name.style.fontSize = Math.min(94 * name.clientWidth / wide, innerHeight * (row ? .25 : .46)) + "px"; // 94: leaves room at the sides
     }
     fit();
     addEventListener("resize", fit);
-    if (document.fonts) document.fonts.load('700 100px "Fredoka"').then(fit, fit);
+    if (document.fonts) document.fonts.load('900 100px "Rubik"').then(fit, fit);
 
     // The opening is the first screen of the page: scroll down to the pins, scroll up to see it again.
     window.toPage = function (smooth) { scrollTo({ top: el.offsetHeight, behavior: smooth ? "smooth" : "instant" }); };
@@ -86,7 +83,7 @@
       el.addEventListener("pointerleave", function () { mx = 0; my = 0; if (!raf) raf = requestAnimationFrame(step); });
     }
     if (!seen) return;
-    el.classList.add("still"); // already watched: no curtains again, start at the pins
+    el.classList.add("still"); // already seen: start at the pins
     if (!nav || nav.type === "navigate") addEventListener("DOMContentLoaded", function () { toPage(); });
   })();
 </script>
@@ -131,6 +128,8 @@
 </dialog>
 
 
+<script src="glitch.js?v=1"></script>
+<script type="module" src="hero3d.js?v=1"></script>
 <script src="globe.js?v=1"></script>
 <script src="script.js?v=94"></script>
 <script src="dot.js?v=2"></script>
