@@ -1,9 +1,10 @@
 /* ---------- Opening: a small movie theater ----------
-   Curtains part, the film counts down 3 2 1, then the title. It is the first screen of the page, so scrolling up shows it again.
+   Curtains part, the film counts down 3 2 1, then the name: chunky cube letters in pastel colours, with Grace's character big in front.
+   The name and the character sway in opposite depth as the pointer moves. It is the first screen of the page, so scrolling up shows it again.
    Times below are seconds from the start of the page. */
-#opening { position: relative; height: 100vh; height: 100svh; box-sizing: border-box; z-index: 9000; overflow: hidden; background: #000; color: var(--cream); display: grid; grid-template-rows: auto 1fr auto auto; padding: clamp(18px, 3.4vh, 34px) clamp(34px, 9vw, 150px) clamp(20px, 4vh, 40px); font: 600 15px/1.4 "Quicksand", system-ui, sans-serif; cursor: pointer; }
+#opening { position: relative; height: 100vh; height: 100svh; box-sizing: border-box; z-index: 9000; overflow: hidden; background: #000; color: var(--cream); display: grid; grid-template-rows: auto 1fr auto; padding: clamp(18px, 3.4vh, 34px) clamp(34px, 9vw, 150px) clamp(20px, 4vh, 40px); font: 600 15px/1.4 "Quicksand", system-ui, sans-serif; cursor: pointer; }
 .page { min-height: 100vh; }
-#opening.still, #opening.still :not(.op-duo img, .op-sky span) { animation: none !important; } #opening.still .op-cur { transform: scaleX(.11); } #opening.still .op-count { display: none; }
+#opening.still, #opening.still :not(.op-duo img, .op-sky span, .op-cubes i) { animation: none !important; } #opening.still .op-cur { transform: scaleX(.11); } #opening.still .op-count { display: none; }
 #opening a { color: inherit; text-decoration: none; }
 #opening a:hover, #opening a:focus-visible { color: var(--peach); text-decoration: underline; text-underline-offset: 6px; }
 
@@ -19,7 +20,7 @@
 .op-sky span { position: absolute; top: 0; left: 0; height: 100%; width: calc(100% + 240vh); width: calc(100% + 240svh); background: 0 0 / 240vh 100% repeat-x; background-size: 240svh 100%; animation: opDrift linear infinite; will-change: transform; }
 .op-sky .sky { background-image: url(clouds/sky.webp); animation-duration: 420s; } .op-sky .far { background-image: url(clouds/far.webp); animation-duration: 230s; }
 .op-sky .mid { background-image: url(clouds/mid.webp); animation-duration: 130s; } .op-sky .near { background-image: url(clouds/near.webp); animation-duration: 85s; }
-#opening.away .op-sky span { animation-play-state: paused; }
+#opening.away .op-sky span, #opening.away .op-cubes i { animation-play-state: paused; }
 @keyframes opDrift { to { transform: translateX(-240vh); transform: translateX(-240svh); } }
 @keyframes opFade { from { opacity: 0; } to { opacity: 1; } }
 
@@ -38,24 +39,48 @@
 /* title card */
 .op-top, .op-foot { display: flex; justify-content: space-between; gap: 12px 28px; flex-wrap: wrap; }
 .op-top { color: var(--cream); flex-wrap: nowrap; }
-.op-top, .op-foot, .op-duo { animation: opRise .8s ease 3.9s both; }
-.op-stage { position: relative; min-height: 0; }
-#opening .op-duo { position: absolute; right: 6%; bottom: -3.2vh; height: min(46vh, 100%); width: auto; animation-delay: 3.3s; }
-#opening .op-duo img { animation-delay: 4.4s; animation-fill-mode: backwards; }
-.op-name { margin: 0; white-space: nowrap; font: italic 500 17vw/.98 "Bodoni Moda", "Didot", "Playfair Display", serif; letter-spacing: -.02em; color: var(--peach); }
+.op-top, .op-foot, .op-me { animation: opRise .8s ease 3.9s both; }
+.op-top, .op-foot { position: relative; z-index: 2; }
+.op-stage { position: relative; z-index: 2; min-height: 0; perspective: 1200px; --mx: 0; --my: 0; } /* --mx / --my: pointer position, -1..1 (index.html) */
+
+/* the name: chunky 3D cube letters. Each letter has a pastel face (--f), a light side (--m) and a deep side (--d); the text-shadow steps draw the cubes' depth. */
+.op-name { position: absolute; z-index: 1; left: 0; right: 0; top: 50%; width: 100%; margin: 0; text-align: center; white-space: nowrap; font: 700 17vw/.9 "Fredoka", "M PLUS Rounded 1c", "Quicksand", system-ui, sans-serif; letter-spacing: -.01em; color: var(--peach); transform: translateY(-50%) translate3d(calc(var(--mx) * -16px), calc(var(--my) * -9px), 0) rotateY(calc(var(--mx) * -8deg)) rotateX(calc(var(--my) * 6deg)); will-change: transform; }
 .op-name > span { display: inline-block; }
-.op-name i { display: inline-block; font-style: inherit; animation: opLetter .8s cubic-bezier(.2, .9, .3, 1) calc(3.1s + var(--n) * .07s) both; }
-.op-top, .op-stage, .op-name, .op-foot { position: relative; z-index: 2; }
+.op-name i { display: inline-block; font-style: normal; color: var(--f, var(--peach)); animation: opLetter .8s cubic-bezier(.2, .9, .3, 1) calc(3.1s + var(--n) * .07s) both;
+  text-shadow: .01em .01em 0 var(--m), .02em .02em 0 var(--m), .03em .03em 0 var(--m), .04em .04em 0 var(--m), .05em .05em 0 var(--m), .06em .06em 0 var(--m),
+    .07em .07em 0 var(--d), .08em .08em 0 var(--d), .09em .09em 0 var(--d), .10em .10em 0 var(--d), .11em .11em 0 var(--d), .12em .12em 0 var(--d),
+    .18em .24em .15em rgba(0, 0, 0, .55); }
+.op-name span:nth-child(1) i:nth-child(1), .op-name span:nth-child(2) i:nth-child(4) { --f: #FFE0B5; --m: #FFA85E; --d: #D2762F; } /* peach */
+.op-name span:nth-child(1) i:nth-child(2), .op-name span:nth-child(2) i:nth-child(3) { --f: #FFB5A8; --m: #FF7A6E; --d: #C94A45; } /* coral */
+.op-name span:nth-child(1) i:nth-child(3), .op-name span:nth-child(2) i:nth-child(2) { --f: #FFEEA0; --m: #FFC93F; --d: #C8921E; } /* butter */
+.op-name span:nth-child(1) i:nth-child(4) { --f: #B8F5DA; --m: #63D6A6; --d: #2E9E76; } /* mint */
+.op-name span:nth-child(1) i:nth-child(5) { --f: #D8C8FF; --m: #A288F5; --d: #6B54C6; } /* lilac */
+.op-name span:nth-child(2) i:nth-child(1) { --f: #BFE6FF; --m: #6FBBF7; --d: #3A84C2; } /* sky */
+@keyframes opLetter { from { opacity: 0; transform: translateY(.25em); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* Grace's character (the drawing that turns into her photo, hugging the bear): big, centred, in front of the name, tilting after the pointer */
+.op-me { position: absolute; z-index: 2; left: 50%; top: 50%; height: min(54vh, 100%); aspect-ratio: 693 / 985; translate: -50% -50%; pointer-events: none; animation-delay: 3.3s; }
+#opening .op-duo { position: relative; display: grid; width: 100%; height: 100%; filter: drop-shadow(0 22px 26px rgba(0, 0, 0, .55)); will-change: transform;
+  transform: rotate(-2deg) rotateY(calc(var(--mx) * 13deg)) rotateX(calc(var(--my) * -9deg)) translate3d(calc(var(--mx) * 14px), calc(var(--my) * 8px), 0); }
+#opening .op-duo img { animation-delay: 4.4s; animation-fill-mode: backwards; }
+
+/* a few little 3D cubes drifting around the letters */
+.op-cubes { position: absolute; z-index: 0; inset: 0; pointer-events: none; }
+.op-cubes i { position: absolute; width: var(--s, 30px); height: var(--s, 30px); border-radius: 22%; background: var(--f); transform-style: preserve-3d; transform: translate3d(0, 5px, 0) rotateX(-18deg) rotateY(26deg); animation: opCube var(--t, 7s) ease-in-out var(--dl, 0s) infinite alternate; }
+.op-cubes i::before, .op-cubes i::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; }
+.op-cubes i::before { background: var(--m); transform: rotateY(90deg); transform-origin: 100% 50%; } /* right face */
+.op-cubes i::after { background: var(--d); transform: rotateX(90deg); transform-origin: 50% 0; } /* top face */
+@keyframes opCube { from { transform: translate3d(0, 5px, 0) rotateX(-18deg) rotateY(26deg); } to { transform: translate3d(3px, -10px, 0) rotateX(-30deg) rotateY(50deg); } }
+
 .op-foot { margin-top: 2.4vh; padding-top: 2.4vh; border-top: 1px solid #ffca9155; }
 .op-foot nav { display: flex; flex-wrap: wrap; gap: 6px 26px; }
-.op-foot > span { display: flex; gap: 26px; }
 .op-foot a { display: inline-flex; align-items: center; min-height: 32px; }
-@keyframes opLetter { from { opacity: 0; transform: translateY(.25em); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
 @keyframes opRise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (max-width: 760px) {
   #opening { font-size: 14px; padding-inline: 34px; }
-  #opening .op-duo { right: 0; height: min(38vh, 100%); bottom: -1vh; }
-  .op-name { line-height: .84; padding-bottom: .12em; } .op-name > span { display: block; }
+  .op-name { top: 5%; line-height: .86; padding-bottom: .1em; transform: translate3d(calc(var(--mx) * -8px), calc(var(--my) * -5px), 0) rotateY(calc(var(--mx) * -5deg)); } .op-name > span { display: block; }
+  .op-me { top: auto; bottom: 0; height: min(44vh, 64%); translate: -50% 0; }
+  .op-cubes i { width: calc(var(--s) * .68); height: calc(var(--s) * .68); }
   .op-cur { animation-name: opPartS; } @keyframes opPartS { from { transform: none; } to { transform: scaleX(.09); } }
 }
 @media (prefers-reduced-motion: reduce) {
