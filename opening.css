@@ -66,11 +66,11 @@
 
 /* a few little 3D cubes drifting around the letters */
 .op-cubes { position: absolute; z-index: 0; inset: 0; pointer-events: none; }
-.op-cubes i { position: absolute; width: var(--s, 30px); height: var(--s, 30px); border-radius: 22%; background: var(--f); transform-style: preserve-3d; transform: translate3d(0, 5px, 0) rotateX(-18deg) rotateY(26deg); animation: opCube var(--t, 7s) ease-in-out var(--dl, 0s) infinite alternate; }
+.op-cubes i { position: absolute; width: var(--s, 30px); height: var(--s, 30px); border-radius: 22%; background: var(--f); transform-style: preserve-3d; transform: translate3d(0, 5px, 0) rotateX(-18deg) rotateY(-26deg); animation: opCube var(--t, 7s) ease-in-out var(--dl, 0s) infinite alternate; }
 .op-cubes i::before, .op-cubes i::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; }
-.op-cubes i::before { background: var(--m); transform: rotateY(90deg); transform-origin: 100% 50%; } /* right face */
-.op-cubes i::after { background: var(--d); transform: rotateX(90deg); transform-origin: 50% 0; } /* top face */
-@keyframes opCube { from { transform: translate3d(0, 5px, 0) rotateX(-18deg) rotateY(26deg); } to { transform: translate3d(3px, -10px, 0) rotateX(-30deg) rotateY(50deg); } }
+.op-cubes i::before { background: var(--d); transform: rotateY(90deg); transform-origin: 100% 50%; } /* right face, in a deeper shade */
+.op-cubes i::after { background: var(--m); transform: rotateX(90deg); transform-origin: 50% 0; } /* top face, in the lighter shade */
+@keyframes opCube { from { transform: translate3d(0, 5px, 0) rotateX(-18deg) rotateY(-26deg); } to { transform: translate3d(3px, -10px, 0) rotateX(-30deg) rotateY(-50deg); } }
 
 .op-foot { margin-top: 2.4vh; padding-top: 2.4vh; border-top: 1px solid #ffca9155; }
 .op-foot nav { display: flex; flex-wrap: wrap; gap: 6px 26px; }
